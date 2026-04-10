@@ -69,7 +69,8 @@ class SemanticStore:
         Hybrid retrieval: dense cosine similarity.
         Optionally filter by tags (e.g. ['CBT', 'anxiety']).
         """
-        vec = self.embedder.encode(query)
+        encoded = self.embedder.encode(query)
+        vec = encoded.tolist() if hasattr(encoded, 'tolist') else list(encoded)
 
         query_filter = None
         if tags:
@@ -77,12 +78,15 @@ class SemanticStore:
                 must=[FieldCondition(key="tags", match=MatchAny(any=tags))]
             )
 
-        hits = self.client.search(
+        response = self.client.query_points(
             collection_name=config.QDRANT_COLLECTION,
-            query_vector=vec,
+            query=vec,
             limit=top_k,
-            query_filter=query_filter,
+            query_filter=query_filter,  # correct param name
+            with_payload=True,          # explicitly request payload
         )
+
+        hits = response.points  # ← this was the missing piece
 
         return [
             {
