@@ -1,9 +1,4 @@
 # pipeline/orchestrator.py
-"""
-Orchestrator — wires all 7 stages into a single run() call.
-Holds shared model instances so they are loaded only once.
-"""
-
 import uuid
 import config
 
@@ -20,13 +15,7 @@ from pipeline.stage4_generation  import generate
 from pipeline.stage5_grounding   import ground
 from pipeline.stage6_safety      import check
 
-
 class MindBridgePipeline:
-    """
-    One instance per application lifetime.
-    Each conversation gets its own session_id.
-    """
-
     def __init__(self):
         print("Loading models (first run may take a minute)...")
 
@@ -37,13 +26,10 @@ class MindBridgePipeline:
         self.semantic   = SemanticStore(self.embedder)
         self.procedural = ProceduralGraph()
 
-        # Seed the knowledge base (idempotent)
-        from data.dummy_kb import KNOWLEDGE_BASE
-        self.semantic.seed(KNOWLEDGE_BASE)
+        # NOTE: Seeding is now handled separately via data/seed.py 
+        # to ensure fast startup and persistent memory storage.
 
         print("MindBridge pipeline ready.")
-
-    # ── Main entry point ────────────────────────────────
 
     def run(
         self,
@@ -51,20 +37,15 @@ class MindBridgePipeline:
         session_id: str | None = None,
         turn_num:   int        = 0,
     ) -> dict:
-        """
-        Process one user message through all 7 stages.
-
-        Returns a result dict with:
-            response        — final reply to show the user
-            stage_*         — per-stage debug data
-        """
+        """Process one user message through all 7 stages."""
+        
         if not session_id:
             session_id = str(uuid.uuid4())
 
-        # ── Stage 1: V-A Router ─────────────────────────
+        # Stage 1: V-A Router (Signal Detection)
         va = route(user_text)
 
-        # ── Stage 2: Memory Resolve ─────────────────────
+        # Stage 2: Memory Resolve (Context Retrieval)
         memory = resolve(
             session_id  = session_id,
             user_text   = user_text,
@@ -74,10 +55,10 @@ class MindBridgePipeline:
             procedural  = self.procedural,
         )
 
-        # ── Stage 3: IDP Detector ───────────────────────
+        # Stage 3: IDP Detector (Implicit Divergence Probing)
         idp = probe(user_text, self.llm)
 
-        # ── Stage 4: Empathic Generation ────────────────
+        # Stage 4: Empathic Generation
         gen = generate(
             user_text  = user_text,
             va_result  = va,
@@ -86,14 +67,13 @@ class MindBridgePipeline:
             llm        = self.llm,
         )
 
-        # ── Stage 5: Grounding Guard ────────────────────
+        # Stage 5: Grounding Guard (Surgical Span Check)
         grounding = ground(gen["raw_response"], memory["docs"])
 
-        # ── Stage 6: Safety Gate ────────────────────────
+        # Stage 6: Safety Gate (Crisis Keywords)
         safety = check(user_text, grounding["final_response"])
 
-        # ── Stage 7: State Update ───────────────────────
-        # update episodic graph
+        # Stage 7: State Update (Graph Evolution)
         self.episodic.add_turn(
             session_id = session_id,
             turn_num   = turn_num,
@@ -102,11 +82,12 @@ class MindBridgePipeline:
             valence    = va["valence"],
             arousal    = va["arousal"],
         )
-        # update procedural profile
+        
+        # Update procedural behavioral profile
         retrieved_tags = list({tag for doc in memory["docs"] for tag in doc.get("tags", [])})
         self.procedural.update(session_id, va["emotion"], retrieved_tags)
 
-        # ── Compose final response ──────────────────────
+        # Select final output based on safety and grounding results
         final_response = (
             safety["escalation_response"]
             if not safety["safe"]
