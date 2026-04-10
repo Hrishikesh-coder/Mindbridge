@@ -69,6 +69,7 @@ class SemanticStore:
         Hybrid retrieval: dense cosine similarity.
         Optionally filter by tags (e.g. ['CBT', 'anxiety']).
         """
+        
         encoded = self.embedder.encode(query)
         vec = encoded.tolist() if hasattr(encoded, 'tolist') else list(encoded)
 

@@ -19,6 +19,23 @@ st.set_page_config(
     layout="wide",
 )
 
+# ── UI Enhancements (Custom CSS) ────────────────────────
+hide_streamlit_style = """
+<style>
+    /* Hide the top right menu, header, and footer */
+    #MainMenu {visibility: hidden;}
+    header {visibility: hidden;}
+    footer {visibility: hidden;}
+    
+    /* Add a subtle shadow to the chat input for depth */
+    .stChatInputContainer {
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.05);
+        border-radius: 15px;
+    }
+</style>
+"""
+st.markdown(hide_streamlit_style, unsafe_allow_html=True)
+
 # ── Session state ────────────────────────────────────────
 if "pipeline" not in st.session_state:
     try:
@@ -34,49 +51,9 @@ if "pipeline" not in st.session_state:
 pipeline   = st.session_state.pipeline
 session_id = st.session_state.session_id
 
-# ── Layout ───────────────────────────────────────────────
-col_chat, col_debug = st.columns([2, 1])
-
-# ── Left: chat ───────────────────────────────────────────
-with col_chat:
-    st.title("MindBridge")
-    st.caption("Privacy-preserving emotional support · all processing is local")
-
-    for msg in st.session_state.messages:
-        with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
-
-    user_input = st.chat_input("How are you feeling today?")
-
-    if user_input:
-        # show user message immediately
-        st.session_state.messages.append({"role": "user", "content": user_input, "debug": {}})
-        with st.chat_message("user"):
-            st.markdown(user_input)
-
-        # run pipeline
-        with st.spinner("Thinking..."):
-            result = pipeline.run(
-                user_text  = user_input,
-                session_id = session_id,
-                turn_num   = st.session_state.turn_num,
-            )
-            st.session_state.turn_num += 1
-
-        # show assistant response
-        st.session_state.messages.append({
-            "role":    "assistant",
-            "content": result["response"],
-            "debug":   result,
-        })
-        with st.chat_message("assistant"):
-            st.markdown(result["response"])
-
-        st.rerun()
-
-# ── Right: memory state panel ────────────────────────────
-with col_debug:
-    st.subheader("Memory state")
+# ── Sidebar: memory state panel ──────────────────────────
+with st.sidebar:
+    st.header("🧠 Memory state")
 
     if not st.session_state.messages:
         st.info("Send a message to see pipeline state.")
@@ -124,3 +101,40 @@ with col_debug:
 
     st.divider()
     st.caption(f"Session: `{session_id[:8]}...`  |  Turns: {st.session_state.turn_num}")
+
+
+# ── Main Area: chat ──────────────────────────────────────
+st.title("MindBridge")
+st.caption("Privacy-preserving emotional support · all processing is local")
+
+for msg in st.session_state.messages:
+    with st.chat_message(msg["role"]):
+        st.markdown(msg["content"])
+
+user_input = st.chat_input("How are you feeling today?")
+
+if user_input:
+    # show user message immediately
+    st.session_state.messages.append({"role": "user", "content": user_input, "debug": {}})
+    with st.chat_message("user"):
+        st.markdown(user_input)
+
+    # run pipeline
+    with st.spinner("Thinking..."):
+        result = pipeline.run(
+            user_text  = user_input,
+            session_id = session_id,
+            turn_num   = st.session_state.turn_num,
+        )
+        st.session_state.turn_num += 1
+
+    # show assistant response
+    st.session_state.messages.append({
+        "role":    "assistant",
+        "content": result["response"],
+        "debug":   result,
+    })
+    with st.chat_message("assistant"):
+        st.markdown(result["response"])
+
+    st.rerun()

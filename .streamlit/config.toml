@@ -1,0 +1,19 @@
+[theme]
+# The main accent color for interactive elements (buttons, sliders, links).
+# This is a soft, calming indigo.
+primaryColor = "#6366f1"
+
+# The background color of the main app area. 
+# Using a very light slate gray instead of pure white reduces eye strain.
+backgroundColor = "#f8fafc"
+
+# The background color of the sidebar and most interactive widgets.
+# Crisp white helps the sidebar and chat inputs stand out cleanly.
+secondaryBackgroundColor = "#ffffff"
+
+# The color of the text. 
+# A deep slate instead of harsh black makes reading more comfortable.
+textColor = "#1e293b"
+
+# The font family. Sans-serif keeps the UI looking modern and clean.
+font = "sans serif"
