@@ -31,7 +31,16 @@ VA_IMPLICIT_DISTRESS_CONFIDENCE = 0.60   # AND confidence below this = flag it
 IDP_DIVERGENCE_THRESHOLD        = 0.40   # lexical divergence score to flag fabrication
 NLI_UNANCHORED_THRESHOLD        = 0.70   # NLI confidence to call a span unanchored
 MEMORY_TOP_K                    = 3      # how many docs to retrieve from Qdrant
+MEMORY_SCORE_THRESHOLD          = float(os.getenv("MEMORY_SCORE_THRESHOLD", "0.28"))
 EPISODE_LOOKBACK                = 5      # how many past turns to include in prompt
+
+# ── Track B / HTTP chat ─────────────────────────────────
+CHAT_MULTIQUERY_RAG = os.getenv("CHAT_MULTIQUERY_RAG", "true").lower() in (
+    "1",
+    "true",
+    "yes",
+)
+CHAT_TRANSCRIPT_MAX_MESSAGES = int(os.getenv("CHAT_TRANSCRIPT_MAX_MESSAGES", "20"))
 
 # ── Safety ─────────────────────────────────────────────
 CRISIS_KEYWORDS = {

@@ -1,6 +1,21 @@
 import { useState, useRef, useEffect } from "react";
 import "./App.css";
 
+/** Same-origin `/chat` in dev so Vite proxies to the API (see `vite.config.js`). Set `VITE_API_BASE_URL` for a full URL when not using the proxy. */
+function chatUrl() {
+  const base = (import.meta.env.VITE_API_BASE_URL || "").trim().replace(/\/$/, "");
+  return base ? `${base}/chat` : "/chat";
+}
+
+function getOrCreateSessionId() {
+  let id = sessionStorage.getItem("mindbridge_session_id");
+  if (!id) {
+    id = crypto.randomUUID();
+    sessionStorage.setItem("mindbridge_session_id", id);
+  }
+  return id;
+}
+
 const MOODS = [
   { label: "Anxious", emoji: "😰", color: "#d4a5a5", tip: "Take a slow breath. You're safe right now." },
   { label: "Sad", emoji: "😔", color: "#a5b4d4", tip: "It's okay to feel sad. I'm here with you." },
@@ -195,18 +210,36 @@ export default function App() {
       const history = messages.map(m => ({ role: m.role, content: m.text }));
       history.push({ role: "user", content: userText });
       const moodCtx = selectedMood ? `The user is feeling ${selectedMood}. ` : "";
-      const res = await fetch("http://localhost:8000/chat", {
+      const res = await fetch(chatUrl(), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: history, mood: selectedMood,
-          system: `${moodCtx}You are MindBridge, a compassionate, empathetic mental health support assistant. Be warm, non-judgmental, and supportive. Ask thoughtful follow-up questions. Encourage professional help when appropriate. Keep responses concise (2-4 sentences). Never diagnose. Focus on emotional support and evidence-based coping strategies.`,
+          messages: history,
+          mood: selectedMood,
+          session_id: getOrCreateSessionId(),
+          system: moodCtx
+            ? `${moodCtx}Optional tone hint for the model; primary instructions are server-side (Track B).`
+            : undefined,
         }),
       });
-      const data = await res.json();
-      setMessages(prev => [...prev, { role: "assistant", text: data.response || data.message || "I'm here for you. Can you tell me more?", time: new Date() }]);
-    } catch {
-      setMessages(prev => [...prev, { role: "assistant", text: "I'm having a little trouble connecting right now. Please try again in a moment — I'm here for you.", time: new Date(), error: true }]);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const detail = typeof data?.detail === "string" ? data.detail : JSON.stringify(data?.detail || data);
+        throw new Error(detail || res.statusText);
+      }
+      if (data.session_id) sessionStorage.setItem("mindbridge_session_id", data.session_id);
+      const snippets = Array.isArray(data.rag_snippets) ? data.rag_snippets : [];
+      const signals = data.signals && typeof data.signals === "object" ? data.signals : null;
+      setMessages(prev => [...prev, {
+        role: "assistant",
+        text: data.response || data.message || "I'm here for you. Can you tell me more?",
+        ragSnippets: snippets,
+        signals,
+        time: new Date(),
+      }]);
+    } catch (e) {
+      const hint = e?.message ? ` (${e.message})` : "";
+      setMessages(prev => [...prev, { role: "assistant", text: `I'm having trouble connecting${hint}. From the project root run: python -m uvicorn api_bridge:app --port 8000, keep it running, then try again. For API key errors, set QWEN_API_KEY in .env.`, time: new Date(), error: true }]);
     } finally { setLoading(false); }
   };
 
@@ -356,6 +389,32 @@ export default function App() {
                 <div className={`bubble ${msg.error ? "error" : ""} ${msg.isAffirmation ? "affirmation-bubble" : ""}`}>
                   {msg.text}
                 </div>
+                {msg.role === "assistant" && msg.ragSnippets?.length > 0 && (
+                  <details className="rag-context">
+                    <summary>Examples from the mental-health response library used as context ({msg.ragSnippets.length})</summary>
+                    <ul>
+                      {msg.ragSnippets.map((s, j) => (
+                        <li key={j}>{s}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+                {msg.role === "assistant" && msg.signals && (
+                  <details className="rag-context signal-panel">
+                    <summary>Signal summary (classifier + text cues)</summary>
+                    <ul className="signal-list">
+                      <li><strong>Emotion</strong>: {msg.signals.emotion} ({Math.round((msg.signals.confidence || 0) * 100)}%)</li>
+                      <li><strong>Valence / arousal</strong>: {msg.signals.valence} / {msg.signals.arousal}</li>
+                      <li><strong>Implicit concern flag</strong>: {msg.signals.implicit_concern ? "yes" : "no"}</li>
+                      {msg.signals.distress_lexicon_hits?.length > 0 && (
+                        <li><strong>Word cues</strong>: {msg.signals.distress_lexicon_hits.join(", ")}</li>
+                      )}
+                      {msg.signals.latent_need_note && (
+                        <li className="signal-note">{msg.signals.latent_need_note}</li>
+                      )}
+                    </ul>
+                  </details>
+                )}
                 <span className="msg-time">{formatTime(msg.time)}</span>
               </div>
             </div>

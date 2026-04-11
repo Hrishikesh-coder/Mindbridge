@@ -2,7 +2,7 @@
 """
 Stage 4 — Empathic Generation.
 Builds the V-A conditioned, memory-grounded prompt
-and calls the LLM (Qwen 2.5 via Ollama).
+and calls the LLM (Qwen via DashScope or OpenRouter; see models/llm_client.py).
 """
 
 import config

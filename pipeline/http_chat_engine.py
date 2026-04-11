@@ -1,0 +1,273 @@
+# pipeline/http_chat_engine.py
+"""
+Track B HTTP chat path: multi-query retrieval, transcript digest, signal-aware system prompt.
+Used by api_bridge so /chat goes beyond single-query RAG + generic persona.
+"""
+
+from __future__ import annotations
+
+from typing import Any, List, Optional
+
+import config
+
+
+def _transcript_digest(messages: List[dict], max_messages: int) -> str:
+    """Flatten recent turns for grounding (roles preserved)."""
+    tail = messages[-max_messages:]
+    lines: list[str] = []
+    for m in tail:
+        role = (m.get("role") or "user").strip().upper()
+        content = (m.get("content") or "").strip()
+        if not content:
+            continue
+        lines.append(f"{role}: {content}")
+    return "\n".join(lines) if lines else "(no transcript)"
+
+
+def _arousal_tone_line(arousal: float) -> str:
+    if arousal > 0.5:
+        return "Delivery: calm, steady pacing — the user may be highly activated."
+    if arousal < -0.35:
+        return "Delivery: warm, gentle energy — the user may feel flat or withdrawn."
+    return "Delivery: balanced, conversational warmth."
+
+
+def multi_query_retrieve(
+    latest: str,
+    emotion: str,
+    top_k: int,
+    score_threshold: Optional[float],
+) -> list[str]:
+    """
+    Beyond single-query RAG: paraphrased / emotion-biased queries, merged with de-duplication.
+    """
+    from memory.semantic_store import search_similar
+
+    th = (
+        score_threshold
+        if score_threshold is not None
+        else config.MEMORY_SCORE_THRESHOLD
+    )
+    per = max(2, (top_k + 1) // 2)
+    queries = [
+        latest,
+        f"{latest} [{emotion}] validation support",
+        f"emotional support coping when feeling {emotion}",
+    ]
+    seen: set[str] = set()
+    out: list[str] = []
+    for q in queries:
+        for chunk in search_similar(q, top_k=per, score_threshold=th):
+            key = chunk[:100].strip().lower()
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            out.append(chunk)
+            if len(out) >= top_k:
+                return out
+    return out
+
+
+def single_query_retrieve(
+    latest: str,
+    top_k: int,
+    score_threshold: Optional[float],
+) -> list[str]:
+    from memory.semantic_store import search_similar
+
+    th = (
+        score_threshold
+        if score_threshold is not None
+        else config.MEMORY_SCORE_THRESHOLD
+    )
+    return search_similar(latest, top_k=top_k, score_threshold=th)
+
+
+def retrieve_kb_chunks(
+    latest: str,
+    emotion: str,
+    top_k: int,
+    score_threshold: Optional[float],
+) -> list[str]:
+    if config.CHAT_MULTIQUERY_RAG:
+        return multi_query_retrieve(latest, emotion, top_k, score_threshold)
+    return single_query_retrieve(latest, top_k, score_threshold)
+
+
+def build_track_b_system(
+    mood: Optional[str],
+    signals: dict[str, Any],
+    transcript_digest: str,
+    extra_client_instructions: Optional[str],
+) -> str:
+    """Persona + anti-generic rules + signal summary + transcript (conversation continuity)."""
+    va = signals["va"]
+    mood_line = f"The user indicated mood / sidebar state: {mood}. " if mood else ""
+    implicit_block = ""
+    if signals["implicit_concern"]:
+        implicit_block = (
+            "\n[SIGNAL: possible implicit concern or downplaying — prioritize validation, "
+            "avoid rushing to cheer-up, and do not contradict their lived experience.]\n"
+        )
+
+    anti_generic = (
+        "Anti-generic rules:\n"
+        "- Anchor at least one phrase or idea to their exact wording (paraphrase in your own voice, but stay specific).\n"
+        "- Do not use filler openers ('It sounds like you are going through a lot') unless you tie them immediately to something they said.\n"
+        "- Avoid repeated stock phrases across turns; vary structure.\n"
+        "- Ask at most one follow-up question, and make it specific to their situation.\n"
+        "- Never diagnose or label them medically; encourage professional support when appropriate.\n"
+    )
+
+    return (
+        f"{mood_line}"
+        "You are MindBridge — Track B: emotionally intelligent support. "
+        "You infer unstated needs cautiously, stay non-judgmental, and keep replies concise (about 2–5 short sentences).\n"
+        f"{implicit_block}"
+        f"{anti_generic}\n"
+        f"{_arousal_tone_line(va['arousal'])}\n\n"
+        "SIGNAL SUMMARY (from classifier + text heuristics — may be imperfect):\n"
+        f"  • Top emotion: {va['emotion']} (confidence {va['confidence']})\n"
+        f"  • Valence / arousal (model estimate): {va['valence']} / {va['arousal']}\n"
+        f"  • Masking-style language detected: {signals['masking_language']}\n"
+        f"  • Distress-related wording hits: {signals['distress_lexicon_hits'] or 'none'}\n"
+        f"  • Guidance for this turn: {signals['latent_need_note']}\n\n"
+        "CONVERSATION DIGEST (continuity — respond in light of the thread, not an isolated sentence):\n"
+        f"{transcript_digest}\n"
+        + (
+            f"\n--- Additional instructions from the client app ---\n{extra_client_instructions}\n"
+            if (extra_client_instructions or "").strip()
+            else ""
+        )
+    )
+
+
+def prepare_chat_round(
+    messages: List[dict],
+    mood: Optional[str],
+    top_k: int,
+    min_context_score: Optional[float],
+    neo4j_episodes: List[str],
+    extra_client_instructions: Optional[str],
+) -> dict[str, Any]:
+    """
+    Returns keys: system, context_chunks (list for LLMClient), signals, signals_full,
+    qdrant_chunks (raw list for snippets / counts).
+    """
+    user_msgs = [m for m in messages if m.get("role") == "user"]
+    latest = (user_msgs[-1].get("content") or "").strip() if user_msgs else ""
+
+    from pipeline.signals import compute_signals, slim_signals_for_api
+
+    sig = compute_signals(latest) if latest else {}
+    if not sig:
+        sig = {
+            "va": {
+                "emotion": "neutral",
+                "confidence": 0.0,
+                "valence": 0.0,
+                "arousal": 0.0,
+            },
+            "implicit_concern": False,
+            "masking_language": False,
+            "distress_lexicon_hits": [],
+            "latent_need_note": "",
+        }
+
+    emotion = sig["va"]["emotion"]
+    qdrant_chunks = (
+        retrieve_kb_chunks(latest, emotion, top_k, min_context_score)
+        if latest
+        else []
+    )
+
+    digest = _transcript_digest(messages, config.CHAT_TRANSCRIPT_MAX_MESSAGES)
+    system = build_track_b_system(mood, sig, digest, extra_client_instructions)
+
+    context_parts: list[str] = []
+    if neo4j_episodes:
+        context_parts.append(
+            "Longer-horizon session notes (Neo4j, if available):\n"
+            + "\n".join(f"- {s}" for s in neo4j_episodes)
+        )
+    if qdrant_chunks:
+        context_parts.append(
+            "Retrieved supportive-response library (paraphrase ideas, do not copy verbatim):\n"
+            + "\n".join(f"- {c}" for c in qdrant_chunks)
+        )
+
+    return {
+        "system": system,
+        "context_chunks": context_parts if context_parts else None,
+        "signals": slim_signals_for_api(sig),
+        "signals_full": sig,
+        "qdrant_chunks": qdrant_chunks,
+    }
+
+
+def prepare_chat_round_safe(
+    messages: List[dict],
+    mood: Optional[str],
+    top_k: int,
+    min_context_score: Optional[float],
+    neo4j_episodes: List[str],
+    extra_client_instructions: Optional[str],
+) -> dict[str, Any]:
+    """
+    Same as prepare_chat_round but never raises from retrieval / signals
+    (falls back to single-query RAG and neutral signals).
+    """
+    try:
+        return prepare_chat_round(
+            messages,
+            mood,
+            top_k,
+            min_context_score,
+            neo4j_episodes,
+            extra_client_instructions,
+        )
+    except Exception as e:
+        print(f"[http_chat_engine] prepare_chat_round failed: {e}")
+        user_msgs = [m for m in messages if m.get("role") == "user"]
+        latest = (user_msgs[-1].get("content") or "").strip() if user_msgs else ""
+
+        from pipeline.signals import slim_signals_for_api
+
+        fallback_sig = {
+            "va": {
+                "emotion": "neutral",
+                "confidence": 0.0,
+                "valence": 0.0,
+                "arousal": 0.0,
+            },
+            "implicit_concern": False,
+            "masking_language": False,
+            "distress_lexicon_hits": [],
+            "latent_need_note": "Signals unavailable this turn; respond with empathy to their words.",
+        }
+        q: list[str] = []
+        try:
+            q = single_query_retrieve(latest, top_k, min_context_score) if latest else []
+        except Exception:
+            pass
+        digest = _transcript_digest(messages, config.CHAT_TRANSCRIPT_MAX_MESSAGES)
+        system = build_track_b_system(
+            mood, fallback_sig, digest, extra_client_instructions
+        )
+        ctx: list[str] = []
+        if neo4j_episodes:
+            ctx.append(
+                "Longer-horizon session notes:\n"
+                + "\n".join(f"- {s}" for s in neo4j_episodes)
+            )
+        if q:
+            ctx.append(
+                "Retrieved supportive-response library:\n" + "\n".join(f"- {c}" for c in q)
+            )
+        return {
+            "system": system,
+            "context_chunks": ctx if ctx else None,
+            "signals": slim_signals_for_api(fallback_sig),
+            "signals_full": fallback_sig,
+            "qdrant_chunks": q,
+        }

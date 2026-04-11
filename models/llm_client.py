@@ -1,73 +1,143 @@
 """
 models/llm_client.py
 
-Calls Qwen via OpenRouter with an optional context block
-(vector search results from Neo4j) injected into the system prompt.
+Calls Qwen either via Alibaba DashScope (OpenAI-compatible HTTP API) or via OpenRouter.
+Injects optional context chunks (e.g. Qdrant retrieval from Som92/openaimer-track-b-corpus)
+into the system prompt for RAG.
 """
 
+import json
 import os
+from typing import Dict, List, Optional
+
 import requests
-from typing import List, Dict, Optional
 from dotenv import load_dotenv
 
 load_dotenv()
 
-OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
-OPENROUTER_URL     = "https://openrouter.ai/api/v1/chat/completions"
+# ── DashScope (official Qwen API) ───────────────────────────────────────────
+# Regional bases: https://www.alibabacloud.com/help/en/model-studio/developer-reference/compatibility-of-openai-with-dashscope
+_DASHSCOPE_BASE_DEFAULT = "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
 
-# Qwen model IDs available on OpenRouter — swap freely
-QWEN_MODELS = {
-    "qwen-turbo":  "qwen/qwen-turbo",           # fast, cheap
-    "qwen-plus":   "qwen/qwen-plus",             # balanced
-    "qwen-max":    "qwen/qwen-max",              # most capable
-    "qwen2.5-72b": "qwen/qwen-2.5-72b-instruct",# open-weights
+# ── OpenRouter ─────────────────────────────────────────────────────────────
+_OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
+
+QWEN_MODELS_OPENROUTER = {
+    "qwen-turbo": "qwen/qwen-turbo",
+    "qwen-plus": "qwen/qwen-plus",
+    "qwen-max": "qwen/qwen-max",
+    "qwen2.5-72b": "qwen/qwen-2.5-72b-instruct",
 }
 
-DEFAULT_MODEL = "qwen/qwen-2.5-72b-instruct"
+_OPENROUTER_DEFAULT_MODEL = "qwen/qwen-2.5-72b-instruct"
+_DASHSCOPE_DEFAULT_MODEL = "qwen-turbo"
+
+
+def _qwen_key() -> str:
+    return (os.getenv("QWEN_API_KEY") or os.getenv("DASHSCOPE_API_KEY") or "").strip()
+
+
+def _openrouter_key() -> str:
+    return (os.getenv("OPENROUTER_API_KEY") or "").strip()
+
+
+def _detect_backend() -> str:
+    explicit = (os.getenv("LLM_BACKEND") or os.getenv("LLM_PROVIDER") or "").lower().strip()
+    if explicit in ("dashscope", "qwen", "aliyun"):
+        return "dashscope"
+    if explicit in ("openrouter",):
+        return "openrouter"
+    if _qwen_key() and not _openrouter_key():
+        return "dashscope"
+    if _openrouter_key():
+        return "openrouter"
+    if _qwen_key():
+        return "dashscope"
+    raise ValueError(
+        "No LLM API key found. Set QWEN_API_KEY (Alibaba DashScope / Qwen) or "
+        "OPENROUTER_API_KEY in .env. Optional: LLM_BACKEND=dashscope|openrouter"
+    )
+
+
+def _dashscope_chat_url() -> str:
+    base = (os.getenv("QWEN_API_BASE") or _DASHSCOPE_BASE_DEFAULT).rstrip("/")
+    if base.endswith("/chat/completions"):
+        return base
+    return f"{base}/chat/completions"
+
+
+def _build_system_prompt(
+    base_system: str,
+    context_chunks: Optional[List[str]],
+    context_header: str = "RELEVANT CONTEXT FROM KNOWLEDGE BASE",
+) -> str:
+    if context_chunks:
+        context_block = "\n\n".join(context_chunks)
+        return (
+            f"{base_system}\n\n"
+            f"--- {context_header} ---\n"
+            f"{context_block}\n"
+            "--- END OF CONTEXT ---\n\n"
+            "Use the context above to inform your response where relevant, "
+            "but always prioritise empathy and the user's emotional state."
+        )
+    return base_system
 
 
 class LLMClient:
-    def __init__(self, model: str = DEFAULT_MODEL):
-        self.model = model
-        if not OPENROUTER_API_KEY:
-            raise ValueError("OPENROUTER_API_KEY not set in .env")
+    def __init__(self, model: Optional[str] = None):
+        self.backend = _detect_backend()
+        if self.backend == "dashscope":
+            self._api_key = _qwen_key()
+            self._chat_url = _dashscope_chat_url()
+            self.model = model or os.getenv("QWEN_MODEL", _DASHSCOPE_DEFAULT_MODEL)
+        else:
+            self._api_key = _openrouter_key()
+            self._chat_url = _OPENROUTER_CHAT_URL
+            self.model = model or os.getenv("OPENROUTER_MODEL", _OPENROUTER_DEFAULT_MODEL)
+
+        if not self._api_key:
+            raise ValueError(
+                "LLM API key missing for backend "
+                f"'{self.backend}'. Check QWEN_API_KEY / OPENROUTER_API_KEY in .env"
+            )
+
+    def _headers(self) -> Dict[str, str]:
+        h = {
+            "Authorization": f"Bearer {self._api_key}",
+            "Content-Type": "application/json",
+        }
+        if self.backend == "openrouter":
+            h["HTTP-Referer"] = os.getenv("YOUR_SITE_URL", "http://localhost:3000")
+            h["X-Title"] = os.getenv("YOUR_SITE_NAME", "MindBridge")
+        return h
+
+    def generate(self, prompt: str, max_tokens: int = 512, temperature: float = 0.3) -> str:
+        """Single-turn completion (used by pipeline IDP / prompt-style calls)."""
+        return self.chat(
+            messages=[{"role": "user", "content": prompt}],
+            system="Follow the user's instructions exactly. Be concise and literal.",
+            context_chunks=None,
+            temperature=temperature,
+            max_tokens=max_tokens,
+        )
 
     def chat(
         self,
-        messages: List[Dict],          # [{"role": "user"|"assistant", "content": "..."}]
-        system: Optional[str] = None,  # system prompt
-        context_chunks: Optional[List[str]] = None,  # Neo4j vector results
+        messages: List[Dict],
+        system: Optional[str] = None,
+        context_chunks: Optional[List[str]] = None,
         temperature: float = 0.7,
         max_tokens: int = 512,
     ) -> str:
-        """
-        Send a chat request to Qwen via OpenRouter.
-        If context_chunks are provided they are injected into the system prompt
-        so the model can ground its answer in your Neo4j knowledge base.
-        """
-
-        # Build system prompt
         base_system = system or (
             "You are MindBridge, a compassionate, empathetic mental health support assistant. "
             "Be warm, non-judgmental, and supportive. Ask thoughtful follow-up questions. "
             "Encourage professional help when appropriate. Keep responses concise (2-4 sentences). "
             "Never diagnose. Focus on emotional support and evidence-based coping strategies."
         )
+        full_system = _build_system_prompt(base_system, context_chunks)
 
-        if context_chunks:
-            context_block = "\n\n".join(context_chunks)
-            full_system = (
-                f"{base_system}\n\n"
-                "--- RELEVANT CONTEXT FROM KNOWLEDGE BASE ---\n"
-                f"{context_block}\n"
-                "--- END OF CONTEXT ---\n\n"
-                "Use the context above to inform your response where relevant, "
-                "but always prioritise empathy and the user's emotional state."
-            )
-        else:
-            full_system = base_system
-
-        # Build payload
         payload = {
             "model": self.model,
             "messages": [
@@ -78,28 +148,19 @@ class LLMClient:
             "max_tokens": max_tokens,
         }
 
-        headers = {
-            "Authorization": f"Bearer {OPENROUTER_API_KEY}",
-            "Content-Type": "application/json",
-            "HTTP-Referer": os.getenv("YOUR_SITE_URL", "http://localhost:3000"),
-            "X-Title":      os.getenv("YOUR_SITE_NAME", "MindBridge"),
-        }
-
         response = requests.post(
-            OPENROUTER_URL,
+            self._chat_url,
             json=payload,
-            headers=headers,
-            timeout=30,
+            headers=self._headers(),
+            timeout=90,
         )
         response.raise_for_status()
         data = response.json()
 
-        # Extract reply text
         try:
             return data["choices"][0]["message"]["content"].strip()
         except (KeyError, IndexError) as e:
-            raise RuntimeError(f"Unexpected OpenRouter response format: {data}") from e
-
+            raise RuntimeError(f"Unexpected LLM response format: {data}") from e
 
     def stream_chat(
         self,
@@ -109,24 +170,14 @@ class LLMClient:
         temperature: float = 0.7,
         max_tokens: int = 512,
     ):
-        """
-        Generator that yields text tokens as they stream from the API.
-        Use this if you want to stream responses to the frontend.
-        """
         base_system = system or (
             "You are MindBridge, a compassionate mental health support assistant."
         )
-        if context_chunks:
-            context_block = "\n\n".join(context_chunks)
-            full_system = (
-                f"{base_system}\n\n"
-                "--- RELEVANT CONTEXT FROM KNOWLEDGE BASE ---\n"
-                f"{context_block}\n"
-                "--- END OF CONTEXT ---\n\n"
-                "Use the context above to inform your response where relevant."
-            )
-        else:
-            full_system = base_system
+        full_system = _build_system_prompt(
+            base_system,
+            context_chunks,
+            context_header="RELEVANT CONTEXT FROM KNOWLEDGE BASE",
+        )
 
         payload = {
             "model": self.model,
@@ -135,14 +186,14 @@ class LLMClient:
             "max_tokens": max_tokens,
             "stream": True,
         }
-        headers = {
-            "Authorization": f"Bearer {OPENROUTER_API_KEY}",
-            "Content-Type": "application/json",
-            "HTTP-Referer": os.getenv("YOUR_SITE_URL", "http://localhost:3000"),
-            "X-Title":      os.getenv("YOUR_SITE_NAME", "MindBridge"),
-        }
 
-        with requests.post(OPENROUTER_URL, json=payload, headers=headers, stream=True, timeout=60) as r:
+        with requests.post(
+            self._chat_url,
+            json=payload,
+            headers=self._headers(),
+            stream=True,
+            timeout=120,
+        ) as r:
             r.raise_for_status()
             for line in r.iter_lines():
                 if not line:
@@ -153,7 +204,6 @@ class LLMClient:
                 if text == "[DONE]":
                     break
                 try:
-                    import json
                     chunk = json.loads(text)
                     delta = chunk["choices"][0]["delta"].get("content", "")
                     if delta:
