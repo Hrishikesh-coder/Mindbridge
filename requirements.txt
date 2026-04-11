@@ -1,8 +1,18 @@
-transformers>=4.40.0
-sentence-transformers>=3.0.0
-qdrant-client>=1.9.0
-neo4j>=5.19.0
-torch>=2.2.0
+# Core API
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+
+# HTTP client for OpenRouter
 requests>=2.31.0
+
+# Neo4j driver
+neo4j>=5.19.0
+qdrant-client>=1.9.0
+
+# Local embedding model (downloads ~90MB model on first run)
+sentence-transformers>=3.0.0
+
+# Already in your project presumably
 streamlit>=1.35.0
-datasets>=3.2.0

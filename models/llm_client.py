@@ -1,122 +1,162 @@
-# models/llm_client.py
 """
-LLM client — Semantic Router with Ollama (local Qwen 2.5) fallback.
-Checks the semantic database for a high-confidence match first. 
-If no proper response is found, it calls the LLM.
+models/llm_client.py
+
+Calls Qwen via OpenRouter with an optional context block
+(vector search results from Neo4j) injected into the system prompt.
 """
 
+import os
 import requests
-import config
+from typing import List, Dict, Optional
+from dotenv import load_dotenv
 
-# Importing your internal modules based on your directory structure
-from models.embedder import Embedder
-from memory.semantic_store import SemanticStore
+load_dotenv()
+
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
+OPENROUTER_URL     = "https://openrouter.ai/api/v1/chat/completions"
+
+# Qwen model IDs available on OpenRouter — swap freely
+QWEN_MODELS = {
+    "qwen-turbo":  "qwen/qwen-turbo",           # fast, cheap
+    "qwen-plus":   "qwen/qwen-plus",             # balanced
+    "qwen-max":    "qwen/qwen-max",              # most capable
+    "qwen2.5-72b": "qwen/qwen-2.5-72b-instruct",# open-weights
+}
+
+DEFAULT_MODEL = "qwen/qwen-2.5-72b-instruct"
+
 
 class LLMClient:
+    def __init__(self, model: str = DEFAULT_MODEL):
+        self.model = model
+        if not OPENROUTER_API_KEY:
+            raise ValueError("OPENROUTER_API_KEY not set in .env")
 
-    def __init__(
+    def chat(
         self,
-        base_url: str = config.OLLAMA_URL,
-        model:    str = config.OLLAMA_MODEL,
-        embedder: Embedder = None,
-        semantic_store: SemanticStore = None,
-        similarity_threshold: float = 0.85  # Adjust based on your DB's scoring
-    ):
-        self.base_url = base_url
-        self.model    = model
-        self.similarity_threshold = similarity_threshold
-        self._llm_offline = False
+        messages: List[Dict],          # [{"role": "user"|"assistant", "content": "..."}]
+        system: Optional[str] = None,  # system prompt
+        context_chunks: Optional[List[str]] = None,  # Neo4j vector results
+        temperature: float = 0.7,
+        max_tokens: int = 512,
+    ) -> str:
+        """
+        Send a chat request to Qwen via OpenRouter.
+        If context_chunks are provided they are injected into the system prompt
+        so the model can ground its answer in your Neo4j knowledge base.
+        """
 
-# Initialize the database and embedder 
-        self.embedder = embedder or Embedder()
-        
-        # FIX: Pass the embedder we just created into the SemanticStore
-        self.semantic_store = semantic_store or SemanticStore(embedder=self.embedder)
-        # Check if Ollama is reachable
-        try:
-            resp = requests.get(f"{self.base_url}/api/tags", timeout=2)
-            if resp.status_code != 200:
-                self._llm_offline = True
-        except requests.exceptions.ConnectionError:
-            print("[LLMClient] Ollama not reachable — LLM marked as offline.")
-            self._llm_offline = True
-
-    def generate(self, prompt: str, max_tokens: int = 300) -> str:
-        """
-        The main pipeline:
-        1. Check Database
-        2. Fallback to LLM
-        3. Fallback to Emergency text if LLM crashes
-        """
-        # Step 1: Check the database FIRST
-        db_response = self._get_database_response(prompt)
-        
-        if db_response:
-            print("[LLMClient] High-confidence match found in DB. Bypassing LLM.")
-            return db_response
-            
-        # Step 2: If database doesn't have a good answer, call the LLM
-        print("[LLMClient] No proper database match. Routing to LLM...")
-        if self._llm_offline:
-            return self._emergency_fallback()
-            
-        return self._generate_from_llm(prompt, max_tokens)
-
-    def _get_database_response(self, prompt: str) -> str:
-        """
-        Embeds the prompt and checks the semantic store.
-        Returns the response string if confidence is high, else returns None.
-        """
-        try:
-            prompt_embedding = self.embedder.encode(prompt)
-            
-            # Assuming your search returns a list of dictionaries/objects
-            results = self.semantic_store.search(prompt_embedding, top_k=1)
-            
-            if results:
-                best_match = results[0]
-                
-                # IMPORTANT: Adjust "score" and "response" based on how your 
-                # semantic_store.py actually structures its return dictionaries.
-                score = best_match.get("score", 0)
-                
-                if score >= self.similarity_threshold:
-                    return best_match.get("response", "")
-                    
-        except Exception as e:
-            print(f"[LLMClient] Database retrieval error: {e}")
-            
-        return None
-
-    def _generate_from_llm(self, prompt: str, max_tokens: int) -> str:
-        """Calls the local Ollama model to generate a response."""
-        payload = {
-            "model":  self.model,
-            "prompt": prompt,
-            "stream": False,
-            "options": {"num_predict": max_tokens, "temperature": 0.7},
-        }
-        try:
-            resp = requests.post(
-                f"{self.base_url}/api/generate",
-                json=payload,
-                timeout=60,
-            )
-            resp.raise_for_status()
-            return resp.json().get("response", "").strip()
-        except Exception as e:
-            print(f"[LLMClient] Generation error: {e}")
-            return self._emergency_fallback()
-
-    @staticmethod
-    def _emergency_fallback() -> str:
-        """
-        Absolute last resort. Used ONLY if the database lacks a match 
-        AND the Ollama server is completely down.
-        """
-        return (
-            "Thank you for sharing that with me. I'm currently experiencing a brief "
-            "technical delay, but I want to make sure I understand what you're "
-            "going through. Could you tell me a little more about what's been "
-            "weighing on you?"
+        # Build system prompt
+        base_system = system or (
+            "You are MindBridge, a compassionate, empathetic mental health support assistant. "
+            "Be warm, non-judgmental, and supportive. Ask thoughtful follow-up questions. "
+            "Encourage professional help when appropriate. Keep responses concise (2-4 sentences). "
+            "Never diagnose. Focus on emotional support and evidence-based coping strategies."
         )
+
+        if context_chunks:
+            context_block = "\n\n".join(context_chunks)
+            full_system = (
+                f"{base_system}\n\n"
+                "--- RELEVANT CONTEXT FROM KNOWLEDGE BASE ---\n"
+                f"{context_block}\n"
+                "--- END OF CONTEXT ---\n\n"
+                "Use the context above to inform your response where relevant, "
+                "but always prioritise empathy and the user's emotional state."
+            )
+        else:
+            full_system = base_system
+
+        # Build payload
+        payload = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": full_system},
+                *messages,
+            ],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+        }
+
+        headers = {
+            "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+            "Content-Type": "application/json",
+            "HTTP-Referer": os.getenv("YOUR_SITE_URL", "http://localhost:3000"),
+            "X-Title":      os.getenv("YOUR_SITE_NAME", "MindBridge"),
+        }
+
+        response = requests.post(
+            OPENROUTER_URL,
+            json=payload,
+            headers=headers,
+            timeout=30,
+        )
+        response.raise_for_status()
+        data = response.json()
+
+        # Extract reply text
+        try:
+            return data["choices"][0]["message"]["content"].strip()
+        except (KeyError, IndexError) as e:
+            raise RuntimeError(f"Unexpected OpenRouter response format: {data}") from e
+
+
+    def stream_chat(
+        self,
+        messages: List[Dict],
+        system: Optional[str] = None,
+        context_chunks: Optional[List[str]] = None,
+        temperature: float = 0.7,
+        max_tokens: int = 512,
+    ):
+        """
+        Generator that yields text tokens as they stream from the API.
+        Use this if you want to stream responses to the frontend.
+        """
+        base_system = system or (
+            "You are MindBridge, a compassionate mental health support assistant."
+        )
+        if context_chunks:
+            context_block = "\n\n".join(context_chunks)
+            full_system = (
+                f"{base_system}\n\n"
+                "--- RELEVANT CONTEXT FROM KNOWLEDGE BASE ---\n"
+                f"{context_block}\n"
+                "--- END OF CONTEXT ---\n\n"
+                "Use the context above to inform your response where relevant."
+            )
+        else:
+            full_system = base_system
+
+        payload = {
+            "model": self.model,
+            "messages": [{"role": "system", "content": full_system}, *messages],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "stream": True,
+        }
+        headers = {
+            "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+            "Content-Type": "application/json",
+            "HTTP-Referer": os.getenv("YOUR_SITE_URL", "http://localhost:3000"),
+            "X-Title":      os.getenv("YOUR_SITE_NAME", "MindBridge"),
+        }
+
+        with requests.post(OPENROUTER_URL, json=payload, headers=headers, stream=True, timeout=60) as r:
+            r.raise_for_status()
+            for line in r.iter_lines():
+                if not line:
+                    continue
+                text = line.decode("utf-8")
+                if text.startswith("data: "):
+                    text = text[6:]
+                if text == "[DONE]":
+                    break
+                try:
+                    import json
+                    chunk = json.loads(text)
+                    delta = chunk["choices"][0]["delta"].get("content", "")
+                    if delta:
+                        yield delta
+                except Exception:
+                    continue
