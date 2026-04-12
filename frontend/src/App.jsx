@@ -1,5 +1,13 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import "./App.css";
+import {
+  loadChats,
+  saveChats,
+  createConversation,
+  deriveTitle,
+  FOLLOW_UP_GREETING,
+  getOrCreateBrowserUserId,
+} from "./chatHistory.js";
 
 /** Same-origin `/chat` in dev so Vite proxies to the API (see `vite.config.js`). Set `VITE_API_BASE_URL` for a full URL when not using the proxy. */
 function chatUrl() {
@@ -7,13 +15,37 @@ function chatUrl() {
   return base ? `${base}/chat` : "/chat";
 }
 
-function getOrCreateSessionId() {
-  let id = sessionStorage.getItem("mindbridge_session_id");
-  if (!id) {
-    id = crypto.randomUUID();
-    sessionStorage.setItem("mindbridge_session_id", id);
+function getInitialChatState() {
+  const p = loadChats();
+  if (p?.conversations?.length) {
+    return { conversations: p.conversations, activeId: p.activeConversationId };
   }
-  return id;
+  const c = createConversation();
+  return { conversations: [c], activeId: c.id };
+}
+
+function getInitialTheme() {
+  if (typeof window === "undefined") return "light";
+  const stored = localStorage.getItem("mindbridge-theme");
+  if (stored === "light" || stored === "dark") return stored;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function ThemeToggle({ theme, onToggle }) {
+  const dark = theme === "dark";
+  return (
+    <button
+      type="button"
+      className={`theme-toggle ${dark ? "is-dark" : ""}`}
+      onClick={() => onToggle(dark ? "light" : "dark")}
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      title={dark ? "Light mode" : "Dark mode"}
+    >
+      <span className="theme-toggle-track">
+        <span className="theme-toggle-knob" />
+      </span>
+    </button>
+  );
 }
 
 const MOODS = [
@@ -93,7 +125,7 @@ function BreathingWidget({ onClose }) {
   return (
     <div className="widget-overlay" onClick={e => e.target === e.currentTarget && onClose()}>
       <div className="widget-card">
-        <button className="widget-close" onClick={onClose}>✕</button>
+        <button type="button" className="widget-close" aria-label="Close" onClick={onClose}>✕</button>
         <h3 className="widget-title">4 · 7 · 8 Breathing</h3>
         <p className="widget-sub">A technique to calm your nervous system</p>
 
@@ -115,7 +147,7 @@ function BreathingWidget({ onClose }) {
 
         {cycles > 0 && <p className="cycles-done">✓ {cycles} cycle{cycles > 1 ? "s" : ""} completed</p>}
 
-        <button className="widget-btn" onClick={() => {
+        <button type="button" className="widget-btn" onClick={() => {
           if (!running) { phaseRef.current = 0; setPhaseIdx(0); setCount(phases[0].duration); }
           setRunning(r => !r);
         }}>
@@ -140,7 +172,7 @@ function GroundingWidget({ onClose }) {
   return (
     <div className="widget-overlay" onClick={e => e.target === e.currentTarget && onClose()}>
       <div className="widget-card">
-        <button className="widget-close" onClick={onClose}>✕</button>
+        <button type="button" className="widget-close" aria-label="Close" onClick={onClose}>✕</button>
         <h3 className="widget-title">5-4-3-2-1 Grounding</h3>
         <p className="widget-sub">Bring yourself back to the present moment</p>
         {!done ? (
@@ -150,7 +182,7 @@ function GroundingWidget({ onClose }) {
               <span className="grounding-sense">{steps[step].sense}</span>
             </div>
             <p className="grounding-hint">Take your time. Notice each one fully.</p>
-            <button className="widget-btn" onClick={() => setStep(s => s + 1)}>
+            <button type="button" className="widget-btn" onClick={() => setStep(s => s + 1)}>
               {step < steps.length - 1 ? "Next →" : "Finish"}
             </button>
           </>
@@ -158,7 +190,7 @@ function GroundingWidget({ onClose }) {
           <div className="grounding-done">
             <div className="done-icon">🌿</div>
             <p>Well done. You're here, in this moment.</p>
-            <button className="widget-btn" onClick={() => setStep(0)}>Do it again</button>
+            <button type="button" className="widget-btn" onClick={() => setStep(0)}>Do it again</button>
           </div>
         )}
         <div className="grounding-dots">
@@ -172,12 +204,11 @@ function GroundingWidget({ onClose }) {
 }
 
 export default function App() {
-  const [messages, setMessages] = useState([
-    { role: "assistant", text: "Hello, I'm MindBridge — a safe space to talk. How are you feeling today?", time: new Date() },
-  ]);
+  const init = getInitialChatState();
+  const [conversations, setConversations] = useState(init.conversations);
+  const [activeId, setActiveId] = useState(init.activeId);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [selectedMood, setSelectedMood] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(true);
   const [activeWidget, setActiveWidget] = useState(null);
@@ -185,10 +216,37 @@ export default function App() {
   const [streakDay] = useState(Math.floor(Math.random() * 7) + 1);
   const affirmation = AFFIRMATIONS[Math.floor(Math.random() * AFFIRMATIONS.length)];
   const journalPrompt = JOURNAL_PROMPTS[Math.floor(Math.random() * JOURNAL_PROMPTS.length)];
+  const browserUserId = useMemo(() => getOrCreateBrowserUserId(), []);
   const bottomRef = useRef(null);
   const textareaRef = useRef(null);
+  const [theme, setTheme] = useState(getInitialTheme);
 
-  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, loading]);
+  const activeConversation = useMemo(
+    () => conversations.find((c) => c.id === activeId) ?? conversations[0],
+    [conversations, activeId],
+  );
+
+  const messages = activeConversation?.messages ?? [];
+  const selectedMood = activeConversation?.mood ?? null;
+
+  useEffect(() => {
+    saveChats(conversations, activeId);
+  }, [conversations, activeId]);
+
+  useEffect(() => {
+    if (activeConversation) {
+      sessionStorage.setItem("mindbridge_session_id", activeConversation.sessionId);
+    }
+  }, [activeConversation]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("mindbridge-theme", theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#12100e" : "#f3efe6");
+  }, [theme]);
+
+  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, loading, activeId]);
 
   const autoResize = () => {
     const el = textareaRef.current;
@@ -200,23 +258,46 @@ export default function App() {
   const sendMessage = async (text) => {
     const userText = (text || input).trim();
     if (!userText) return;
+    if (!activeConversation) return;
+    const convId = activeConversation.id;
+    const moodForSend = activeConversation.mood;
+    const sessionIdForApi = activeConversation.sessionId;
     setInput("");
     setShowSuggestions(false);
     if (textareaRef.current) textareaRef.current.style.height = "auto";
+
+    // Build API payload synchronously. Do NOT derive this inside setConversations — React batches
+    // updates, so the updater runs after fetch() reads `messages` and the list would still be [].
     const userMsg = { role: "user", text: userText, time: new Date() };
-    setMessages(prev => [...prev, userMsg]);
+    const nextMsgs = [...activeConversation.messages, userMsg];
+    const historyForApi = nextMsgs.map((m) => ({
+      role: m.role,
+      content: (m.text ?? m.content ?? "").trim(),
+    }));
+
+    setConversations((prev) =>
+      prev.map((c) => {
+        if (c.id !== convId) return c;
+        return {
+          ...c,
+          messages: nextMsgs,
+          title: deriveTitle(nextMsgs),
+          updatedAt: new Date().toISOString(),
+        };
+      }),
+    );
+
     setLoading(true);
+    const moodCtx = moodForSend ? `The user is feeling ${moodForSend}. ` : "";
     try {
-      const history = messages.map(m => ({ role: m.role, content: m.text }));
-      history.push({ role: "user", content: userText });
-      const moodCtx = selectedMood ? `The user is feeling ${selectedMood}. ` : "";
       const res = await fetch(chatUrl(), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: history,
-          mood: selectedMood,
-          session_id: getOrCreateSessionId(),
+          messages: historyForApi,
+          mood: moodForSend,
+          session_id: sessionIdForApi,
+          user_id: browserUserId,
           system: moodCtx
             ? `${moodCtx}Optional tone hint for the model; primary instructions are server-side (Track B).`
             : undefined,
@@ -227,20 +308,55 @@ export default function App() {
         const detail = typeof data?.detail === "string" ? data.detail : JSON.stringify(data?.detail || data);
         throw new Error(detail || res.statusText);
       }
-      if (data.session_id) sessionStorage.setItem("mindbridge_session_id", data.session_id);
+      const newSessionId = data.session_id || sessionIdForApi;
       const snippets = Array.isArray(data.rag_snippets) ? data.rag_snippets : [];
       const signals = data.signals && typeof data.signals === "object" ? data.signals : null;
-      setMessages(prev => [...prev, {
+      const crisis = !!data.crisis;
+      const riskLevel = typeof data.risk_level === "string" ? data.risk_level : "routine";
+      const assistMsg = {
         role: "assistant",
         text: data.response || data.message || "I'm here for you. Can you tell me more?",
         ragSnippets: snippets,
         signals,
+        crisis,
+        riskLevel,
         time: new Date(),
-      }]);
+      };
+      setConversations((prev) =>
+        prev.map((c) => {
+          if (c.id !== convId) return c;
+          const nextMsgs = [...c.messages, assistMsg];
+          return {
+            ...c,
+            sessionId: newSessionId,
+            messages: nextMsgs,
+            title: deriveTitle(nextMsgs),
+            updatedAt: new Date().toISOString(),
+          };
+        }),
+      );
     } catch (e) {
       const hint = e?.message ? ` (${e.message})` : "";
-      setMessages(prev => [...prev, { role: "assistant", text: `I'm having trouble connecting${hint}. From the project root run: python -m uvicorn api_bridge:app --port 8000, keep it running, then try again. For API key errors, set QWEN_API_KEY in .env.`, time: new Date(), error: true }]);
-    } finally { setLoading(false); }
+      const errMsg = {
+        role: "assistant",
+        text: `I'm having trouble connecting${hint}. From the project root run: python -m uvicorn api_bridge:app --port 8000, keep it running, then try again. For API key errors, set QWEN_API_KEY in .env.`,
+        time: new Date(),
+        error: true,
+      };
+      setConversations((prev) =>
+        prev.map((c) => {
+          if (c.id !== convId) return c;
+          const nextMsgs = [...c.messages, errMsg];
+          return {
+            ...c,
+            messages: nextMsgs,
+            updatedAt: new Date().toISOString(),
+          };
+        }),
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleKey = (e) => {
@@ -253,28 +369,73 @@ export default function App() {
     else if (id === "grounding") setActiveWidget("grounding");
     else if (id === "journal") sendMessage(`Help me reflect on this journal prompt: "${journalPrompt}"`);
     else if (id === "affirmation") {
-      setMessages(prev => [...prev, { role: "assistant", text: `✨ ${affirmation}`, time: new Date(), isAffirmation: true }]);
+      setConversations((prev) =>
+        prev.map((c) => {
+          if (c.id !== activeId) return c;
+          const nextMsgs = [
+            ...c.messages,
+            { role: "assistant", text: `✨ ${affirmation}`, time: new Date(), isAffirmation: true },
+          ];
+          return { ...c, messages: nextMsgs, updatedAt: new Date().toISOString() };
+        }),
+      );
       setShowSuggestions(false);
     }
   };
 
   const handleMood = (mood) => {
     const next = selectedMood === mood ? null : mood;
-    setSelectedMood(next);
+    setConversations((prev) =>
+      prev.map((c) => (c.id === activeId ? { ...c, mood: next } : c)),
+    );
     if (next) {
-      const m = MOODS.find(x => x.label === next);
+      const m = MOODS.find((x) => x.label === next);
       setMoodTip(m?.tip);
       setTimeout(() => setMoodTip(null), 3500);
     } else setMoodTip(null);
   };
 
-  const clearChat = () => {
-    setMessages([{ role: "assistant", text: "Hello again. I'm here whenever you're ready to talk.", time: new Date() }]);
+  const startNewChat = () => {
+    const nc = createConversation(FOLLOW_UP_GREETING);
+    setConversations((prev) => [nc, ...prev]);
+    setActiveId(nc.id);
+    sessionStorage.setItem("mindbridge_session_id", nc.sessionId);
     setShowSuggestions(true);
-    setSelectedMood(null);
+    setInput("");
+    setSidebarOpen(false);
   };
 
-  const formatTime = (d) => d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const selectConversation = (id) => {
+    const conv = conversations.find((c) => c.id === id);
+    if (!conv) return;
+    setActiveId(id);
+    sessionStorage.setItem("mindbridge_session_id", conv.sessionId);
+    setShowSuggestions(conv.messages.length <= 1);
+    setSidebarOpen(false);
+  };
+
+  const deleteConversation = (e, id) => {
+    e.stopPropagation();
+    const next = conversations.filter((c) => c.id !== id);
+    const list = next.length ? next : [createConversation(FOLLOW_UP_GREETING)];
+    setConversations(list);
+    if (activeId === id) {
+      const na = list[0];
+      setActiveId(na.id);
+      sessionStorage.setItem("mindbridge_session_id", na.sessionId);
+      setShowSuggestions(na.messages.length <= 1);
+    }
+  };
+
+  const sortedConversations = useMemo(
+    () => [...conversations].sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)),
+    [conversations],
+  );
+
+  const formatTime = (d) => {
+    const x = d instanceof Date ? d : new Date(d);
+    return x.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  };
 
   return (
     <div className="app">
@@ -284,7 +445,7 @@ export default function App() {
       <div className={`sidebar ${sidebarOpen ? "open" : ""}`}>
         <div className="sidebar-header">
           <div className="brand"><div className="brand-icon">M</div><span>MindBridge</span></div>
-          <button className="close-sidebar" onClick={() => setSidebarOpen(false)}>✕</button>
+          <button type="button" className="close-sidebar" aria-label="Close menu" onClick={() => setSidebarOpen(false)}>✕</button>
         </div>
 
         <div className="streak-bar">
@@ -300,11 +461,47 @@ export default function App() {
           <span className="streak-num">{streakDay}d</span>
         </div>
 
+        <div className="sidebar-section chat-history-section">
+          <div className="chat-history-header">
+            <p className="sidebar-label">Chats</p>
+            <button type="button" className="chat-history-new" onClick={startNewChat}>
+              + New
+            </button>
+          </div>
+          <ul className="chat-history-list" role="list">
+            {sortedConversations.map((c) => (
+              <li key={c.id} className="chat-history-row">
+                <button
+                  type="button"
+                  className={`chat-history-item ${c.id === activeId ? "active" : ""}`}
+                  onClick={() => selectConversation(c.id)}
+                >
+                  <span className="chat-history-title">{c.title || "New chat"}</span>
+                  <span className="chat-history-meta">
+                    {new Date(c.updatedAt).toLocaleDateString(undefined, {
+                      month: "short",
+                      day: "numeric",
+                    })}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className="chat-history-delete"
+                  aria-label={`Delete chat ${c.title || "New chat"}`}
+                  onClick={(ev) => deleteConversation(ev, c.id)}
+                >
+                  ×
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <div className="sidebar-section">
           <p className="sidebar-label">How are you feeling?</p>
           <div className="mood-grid">
             {MOODS.map(m => (
-              <button key={m.label} className={`mood-btn ${selectedMood === m.label ? "active" : ""}`}
+              <button type="button" key={m.label} className={`mood-btn ${selectedMood === m.label ? "active" : ""}`}
                 style={{ "--mood-color": m.color }} onClick={() => handleMood(m.label)}>
                 <span className="mood-emoji">{m.emoji}</span>
                 <span className="mood-label">{m.label}</span>
@@ -318,7 +515,7 @@ export default function App() {
           <p className="sidebar-label">Wellness tools</p>
           <div className="tools-grid">
             {TOOLS.map(t => (
-              <button key={t.id} className="tool-card" onClick={() => handleTool(t.id)}>
+              <button type="button" key={t.id} className="tool-card" onClick={() => handleTool(t.id)}>
                 <span className="tool-icon">{t.icon}</span>
                 <span className="tool-label">{t.label}</span>
                 <span className="tool-desc">{t.desc}</span>
@@ -336,21 +533,40 @@ export default function App() {
         </div>
 
         <div className="sidebar-section">
-          <p className="sidebar-label">Crisis resources</p>
-          <a href="https://988lifeline.org" target="_blank" rel="noreferrer" className="resource-link urgent">
-            <span style={{ fontSize: "16px" }}>📞</span> 988 — Suicide &amp; Crisis Lifeline
+          <p className="sidebar-label">Appearance</p>
+          <div className="theme-row">
+            <span className="theme-row-label">Dark mode</span>
+            <ThemeToggle theme={theme} onToggle={setTheme} />
+          </div>
+        </div>
+
+        <div className="sidebar-section">
+          <p className="sidebar-label">India — crisis &amp; mental health</p>
+          <a href="https://telemanas.mohfw.gov.in" target="_blank" rel="noreferrer" className="resource-link urgent">
+            <span className="resource-emoji" aria-hidden>📞</span>
+            <span><strong>Tele MANAS</strong> — 14416 / 1800-891-4416</span>
           </a>
-          <a href="https://www.crisistextline.org" target="_blank" rel="noreferrer" className="resource-link">
-            <span style={{ fontSize: "16px" }}>💬</span> Text HOME to 741741
+          <a href="tel:18005990019" className="resource-link">
+            <span className="resource-emoji" aria-hidden>☎️</span>
+            <span><strong>KIRAN</strong> — 1800-599-0019</span>
           </a>
-          <a href="https://www.nimh.nih.gov/health" target="_blank" rel="noreferrer" className="resource-link">
-            <span style={{ fontSize: "16px" }}>🧠</span> NIMH mental health info
+          <a href="tel:9152987821" className="resource-link">
+            <span className="resource-emoji" aria-hidden>💬</span>
+            <span><strong>iCall</strong> — 9152987821</span>
+          </a>
+          <a href="tel:112" className="resource-link">
+            <span className="resource-emoji" aria-hidden>🆘</span>
+            <span><strong>Emergency</strong> — 112</span>
+          </a>
+          <a href="https://findahelpline.com" target="_blank" rel="noreferrer" className="resource-link">
+            <span className="resource-emoji" aria-hidden>🌍</span>
+            <span>Find a helpline (outside India)</span>
           </a>
         </div>
 
         <div className="sidebar-footer">
-          <button className="clear-btn" onClick={clearChat}>Start new conversation</button>
-          <p className="disclaimer">MindBridge is an AI assistant, not a substitute for professional care. In crisis, call or text 988.</p>
+          <button type="button" className="clear-btn" onClick={startNewChat}>Start new conversation</button>
+          <p className="disclaimer">MindBridge is an AI companion, not a clinician. If you may be in danger, use the numbers above or go to your nearest emergency department.</p>
         </div>
       </div>
 
@@ -358,7 +574,7 @@ export default function App() {
 
       <div className="chat-area">
         <header className="chat-header">
-          <button className="menu-btn" onClick={() => setSidebarOpen(true)}>
+          <button type="button" className="menu-btn" aria-label="Open menu" onClick={() => setSidebarOpen(true)}>
             <span /><span /><span />
           </button>
           <div className="header-center">
@@ -371,9 +587,10 @@ export default function App() {
             )}
           </div>
           <div className="header-actions">
-            <button className="icon-btn" title="Breathing exercise" onClick={() => setActiveWidget("breathe")}>🌬️</button>
-            <button className="icon-btn" title="Grounding exercise" onClick={() => setActiveWidget("grounding")}>🌿</button>
-            <button className="icon-btn" onClick={clearChat} title="New chat">↺</button>
+            <ThemeToggle theme={theme} onToggle={setTheme} />
+            <button type="button" className="icon-btn" title="Breathing exercise" aria-label="Breathing exercise" onClick={() => setActiveWidget("breathe")}>🌬️</button>
+            <button type="button" className="icon-btn" title="Grounding exercise" aria-label="Grounding exercise" onClick={() => setActiveWidget("grounding")}>🌿</button>
+            <button type="button" className="icon-btn" onClick={startNewChat} title="New chat" aria-label="New chat">↺</button>
           </div>
         </header>
 
@@ -386,7 +603,17 @@ export default function App() {
             <div key={i} className={`msg-row ${msg.role} ${msg.isAffirmation ? "affirmation-msg" : ""}`}>
               {msg.role === "assistant" && <div className="avatar">M</div>}
               <div className="bubble-wrap">
-                <div className={`bubble ${msg.error ? "error" : ""} ${msg.isAffirmation ? "affirmation-bubble" : ""}`}>
+                {msg.role === "assistant" && msg.crisis && (
+                  <span className="risk-chip crisis">Crisis support</span>
+                )}
+                {msg.role === "assistant" && !msg.crisis && msg.riskLevel === "elevated" && (
+                  <span className="risk-chip elevated">Helplines added</span>
+                )}
+                <div
+                  className={`bubble ${msg.error ? "error" : ""} ${msg.isAffirmation ? "affirmation-bubble" : ""} ${
+                    msg.role === "assistant" && msg.crisis ? "crisis-reply" : ""
+                  } ${msg.role === "assistant" && !msg.crisis && msg.riskLevel === "elevated" ? "elevated-reply" : ""}`}
+                >
                   {msg.text}
                 </div>
                 {msg.role === "assistant" && msg.ragSnippets?.length > 0 && (
@@ -432,13 +659,13 @@ export default function App() {
               <p className="suggestions-label">You might want to say…</p>
               <div className="suggestion-chips">
                 {SUGGESTIONS.map(s => (
-                  <button key={s} className="chip" onClick={() => sendMessage(s)}>{s}</button>
+                  <button type="button" key={s} className="chip" onClick={() => sendMessage(s)}>{s}</button>
                 ))}
               </div>
               <p className="suggestions-label" style={{ marginTop: "1.25rem" }}>Or try a wellness tool</p>
               <div className="quick-tool-row">
                 {TOOLS.map(t => (
-                  <button key={t.id} className="quick-tool-btn" onClick={() => handleTool(t.id)}>
+                  <button type="button" key={t.id} className="quick-tool-btn" onClick={() => handleTool(t.id)}>
                     <span style={{ fontSize: "16px" }}>{t.icon}</span>
                     <span>{t.label}</span>
                   </button>
@@ -456,8 +683,13 @@ export default function App() {
             value={input}
             onChange={e => { setInput(e.target.value); autoResize(); }}
             onKeyDown={handleKey} rows={1} />
-          <button className={`send-btn ${input.trim() ? "ready" : ""}`}
-            onClick={() => sendMessage()} disabled={!input.trim() || loading}>
+          <button
+            type="button"
+            className={`send-btn ${input.trim() ? "ready" : ""}`}
+            aria-label="Send message"
+            onClick={() => sendMessage()}
+            disabled={!input.trim() || loading}
+          >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
               <path d="M22 2L11 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

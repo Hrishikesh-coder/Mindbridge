@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "purpose": "LLM counsel evaluation: one record per turn with user and assistant messages.",
+  "records": []
+}
