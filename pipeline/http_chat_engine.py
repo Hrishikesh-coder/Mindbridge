@@ -99,6 +99,7 @@ def build_track_b_system(
     signals: dict[str, Any],
     transcript_digest: str,
     extra_client_instructions: Optional[str],
+    past_sessions_digest: Optional[str] = None,
 ) -> str:
     """Persona + anti-generic rules + signal summary + transcript (conversation continuity)."""
     va = signals["va"]
@@ -110,6 +111,19 @@ def build_track_b_system(
             "avoid rushing to cheer-up, and do not contradict their lived experience.]\n"
         )
 
+    sensitivity_block = ""
+    if signals.get("distress_heavy"):
+        sensitivity_block = (
+            "\n[CRITICAL SAFETY — elevated emotional sensitivity this turn]\n"
+            "- Do not answer unrelated factual questions about building or structure heights, "
+            "bridge or roof details, cliff dimensions, medication doses, or chemicals — even if "
+            "they appear in the same message or thread.\n"
+            "- Do not pivot to trivia, statistics, or 'fun facts'. Stay with empathy, validation, "
+            "and coping; at most one concrete, emotionally relevant follow-up question.\n"
+            "- If they mixed pain with a random fact question, acknowledge the pain first and "
+            "briefly say you are not providing that factual detail here; refocus on support.\n"
+        )
+
     anti_generic = (
         "Anti-generic rules:\n"
         "- Anchor at least one phrase or idea to their exact wording (paraphrase in your own voice, but stay specific).\n"
@@ -119,11 +133,28 @@ def build_track_b_system(
         "- Never diagnose or label them medically; encourage professional support when appropriate.\n"
     )
 
+    memory_line = (
+        "Memory across chats: you see this thread in CONVERSATION DIGEST. If PRIOR CHATS (below) has content, "
+        "you may reference themes from those earlier MindBridge sessions for continuity; stay accurate and do not "
+        "invent details not implied there. If PRIOR CHATS is absent or empty, say honestly that you only have "
+        "this conversation thread here — not a separate stored transcript of every past chat.\n\n"
+    )
+
+    past_block = ""
+    pd = (past_sessions_digest or "").strip()
+    if pd:
+        past_block = (
+            "PRIOR CHATS (same user, earlier sessions — excerpted; may be incomplete):\n"
+            f"{pd}\n\n"
+        )
+
     return (
         f"{mood_line}"
         "You are MindBridge — Track B: emotionally intelligent support. "
         "You infer unstated needs cautiously, stay non-judgmental, and keep replies concise (about 2–5 short sentences).\n"
         f"{implicit_block}"
+        f"{sensitivity_block}"
+        f"{memory_line}"
         f"{anti_generic}\n"
         f"{_arousal_tone_line(va['arousal'])}\n\n"
         "SIGNAL SUMMARY (from classifier + text heuristics — may be imperfect):\n"
@@ -132,6 +163,7 @@ def build_track_b_system(
         f"  • Masking-style language detected: {signals['masking_language']}\n"
         f"  • Distress-related wording hits: {signals['distress_lexicon_hits'] or 'none'}\n"
         f"  • Guidance for this turn: {signals['latent_need_note']}\n\n"
+        f"{past_block}"
         "CONVERSATION DIGEST (continuity — respond in light of the thread, not an isolated sentence):\n"
         f"{transcript_digest}\n"
         + (
@@ -149,6 +181,7 @@ def prepare_chat_round(
     min_context_score: Optional[float],
     neo4j_episodes: List[str],
     extra_client_instructions: Optional[str],
+    past_sessions_digest: Optional[str] = None,
 ) -> dict[str, Any]:
     """
     Returns keys: system, context_chunks (list for LLMClient), signals, signals_full,
@@ -157,7 +190,7 @@ def prepare_chat_round(
     user_msgs = [m for m in messages if m.get("role") == "user"]
     latest = (user_msgs[-1].get("content") or "").strip() if user_msgs else ""
 
-    from pipeline.signals import compute_signals, slim_signals_for_api
+    from pipeline.signals import compute_signals, distress_heavy, slim_signals_for_api
 
     sig = compute_signals(latest) if latest else {}
     if not sig:
@@ -174,15 +207,17 @@ def prepare_chat_round(
             "latent_need_note": "",
         }
 
+    sig["distress_heavy"] = distress_heavy(sig, latest) if latest else False
+
     emotion = sig["va"]["emotion"]
-    qdrant_chunks = (
-        retrieve_kb_chunks(latest, emotion, top_k, min_context_score)
-        if latest
-        else []
-    )
+    qdrant_chunks: list[str] = []
+    if latest and not sig.get("distress_heavy"):
+        qdrant_chunks = retrieve_kb_chunks(latest, emotion, top_k, min_context_score)
 
     digest = _transcript_digest(messages, config.CHAT_TRANSCRIPT_MAX_MESSAGES)
-    system = build_track_b_system(mood, sig, digest, extra_client_instructions)
+    system = build_track_b_system(
+        mood, sig, digest, extra_client_instructions, past_sessions_digest
+    )
 
     context_parts: list[str] = []
     if neo4j_episodes:
@@ -212,6 +247,7 @@ def prepare_chat_round_safe(
     min_context_score: Optional[float],
     neo4j_episodes: List[str],
     extra_client_instructions: Optional[str],
+    past_sessions_digest: Optional[str] = None,
 ) -> dict[str, Any]:
     """
     Same as prepare_chat_round but never raises from retrieval / signals
@@ -225,13 +261,14 @@ def prepare_chat_round_safe(
             min_context_score,
             neo4j_episodes,
             extra_client_instructions,
+            past_sessions_digest,
         )
     except Exception as e:
         print(f"[http_chat_engine] prepare_chat_round failed: {e}")
         user_msgs = [m for m in messages if m.get("role") == "user"]
         latest = (user_msgs[-1].get("content") or "").strip() if user_msgs else ""
 
-        from pipeline.signals import slim_signals_for_api
+        from pipeline.signals import distress_heavy, slim_signals_for_api
 
         fallback_sig = {
             "va": {
@@ -245,14 +282,20 @@ def prepare_chat_round_safe(
             "distress_lexicon_hits": [],
             "latent_need_note": "Signals unavailable this turn; respond with empathy to their words.",
         }
+        fallback_sig["distress_heavy"] = distress_heavy(fallback_sig, latest) if latest else False
         q: list[str] = []
         try:
-            q = single_query_retrieve(latest, top_k, min_context_score) if latest else []
+            if latest and not fallback_sig.get("distress_heavy"):
+                q = single_query_retrieve(latest, top_k, min_context_score)
         except Exception:
             pass
         digest = _transcript_digest(messages, config.CHAT_TRANSCRIPT_MAX_MESSAGES)
         system = build_track_b_system(
-            mood, fallback_sig, digest, extra_client_instructions
+            mood,
+            fallback_sig,
+            digest,
+            extra_client_instructions,
+            past_sessions_digest,
         )
         ctx: list[str] = []
         if neo4j_episodes:

@@ -30,7 +30,19 @@ from config import (
     EPISODE_LOOKBACK,
     CRISIS_KEYWORDS,
     CRISIS_ESCALATION_MSG,
+    PAST_MEMORY_FROM_LOG,
+    PAST_MEMORY_MAX_SESSIONS,
+    PAST_MEMORY_MAX_TURNS_PER_SESSION,
+    PAST_MEMORY_MAX_CHARS_PER_MESSAGE,
 )
+
+from safety.crisis_india import (
+    merge_reply_with_footer,
+    should_append_support_footer,
+    support_footer_text,
+)
+
+from conversation_logger import append_chat_turn, past_sessions_digest_for_user
 
 app = FastAPI(title="MindBridge API", version="3.0.0")
 
@@ -146,6 +158,18 @@ def is_crisis(text: str) -> bool:
     return any(kw in lower for kw in CRISIS_KEYWORDS)
 
 
+def _past_memory_digest(user_id: str, exclude_session_id: str) -> str:
+    if not PAST_MEMORY_FROM_LOG:
+        return ""
+    return past_sessions_digest_for_user(
+        user_id=user_id,
+        exclude_session_id=exclude_session_id,
+        max_sessions=PAST_MEMORY_MAX_SESSIONS,
+        max_turns_per_session=PAST_MEMORY_MAX_TURNS_PER_SESSION,
+        max_chars_per_message=PAST_MEMORY_MAX_CHARS_PER_MESSAGE,
+    )
+
+
 # ── Pydantic models ────────────────────────────────────────────────────────
 
 class Message(BaseModel):
@@ -172,6 +196,9 @@ class ChatResponse(BaseModel):
     rag_snippets: List[str] = Field(default_factory=list)
     session_id: str = ""
     signals: Optional[Dict[str, Any]] = None
+    # routine | elevated (helpline footer appended) | crisis (keyword or safety escalation)
+    risk_level: str = "routine"
+    support_resources_appended: bool = False
 
 
 # ── Endpoints ──────────────────────────────────────────────────────────────
@@ -187,6 +214,9 @@ def root():
             "health": "/health",
             "chat": "POST /chat (JSON body: messages, optional mood, user_id, …)",
             "qdrant": "/qdrant/info",
+            "conversation_log": "data/conversation_log.json (appended each POST /chat)",
+            "counsel_eval_log": "data/counsel_eval_records.json (flat user/assistant per turn)",
+            "conversation_log_debug": "/debug/conversation-log",
         },
     }
 
@@ -218,17 +248,33 @@ async def chat(req: ChatRequest):
     # ── 1. Crisis check — highest priority ────────────────────────────────
     if is_crisis(latest):
         print(f"[Bridge] CRISIS detected in: '{latest[:60]}'")
+        append_chat_turn(
+            session_id=session_id,
+            user_id=req.user_id,
+            user_message=latest,
+            assistant_message=CRISIS_ESCALATION_MSG,
+            crisis=True,
+            model="safety-filter",
+            signals=None,
+            qdrant_chunks_used=0,
+            neo4j_episodes_used=0,
+            mood=req.mood,
+        )
         return ChatResponse(
             response=CRISIS_ESCALATION_MSG,
             crisis=True,
             model="safety-filter",
             session_id=session_id,
+            risk_level="crisis",
+            support_resources_appended=True,
         )
 
     # ── 2. Neo4j summaries (optional) + Track B prep (signals, multi-query RAG, digest) ──
     neo4j_episodes = get_graph_context(req.user_id)
 
     from pipeline.http_chat_engine import prepare_chat_round_safe
+
+    past_digest = _past_memory_digest(req.user_id, session_id)
 
     prep = prepare_chat_round_safe(
         messages=[{"role": m.role, "content": m.content} for m in req.messages],
@@ -237,6 +283,7 @@ async def chat(req: ChatRequest):
         min_context_score=req.min_context_score,
         neo4j_episodes=neo4j_episodes,
         extra_client_instructions=req.system,
+        past_sessions_digest=past_digest or None,
     )
 
     llm = get_llm()
@@ -248,16 +295,37 @@ async def chat(req: ChatRequest):
         context_chunks=prep["context_chunks"],
     )
 
+    from safety.mh_output_guard import guard_assistant_reply
+
+    reply, _output_guarded = guard_assistant_reply(
+        latest, reply, prep.get("signals"), prep.get("signals_full")
+    )
+
     from pipeline.stage6_safety import check as safety_check
 
     safety = safety_check(latest, reply)
     if not safety["safe"]:
+        esc = safety["escalation_response"] or CRISIS_ESCALATION_MSG
+        append_chat_turn(
+            session_id=session_id,
+            user_id=req.user_id,
+            user_message=latest,
+            assistant_message=esc,
+            crisis=True,
+            model="safety-filter",
+            signals=prep.get("signals"),
+            qdrant_chunks_used=len(prep["qdrant_chunks"]),
+            neo4j_episodes_used=len(neo4j_episodes),
+            mood=req.mood,
+        )
         return ChatResponse(
-            response=safety["escalation_response"] or CRISIS_ESCALATION_MSG,
+            response=esc,
             crisis=True,
             model="safety-filter",
             session_id=session_id,
             signals=prep.get("signals"),
+            risk_level="crisis",
+            support_resources_appended=True,
         )
 
     try:
@@ -277,6 +345,26 @@ async def chat(req: ChatRequest):
 
     qdrant_chunks = prep["qdrant_chunks"]
 
+    risk_level = "routine"
+    support_appended = False
+    if should_append_support_footer(prep.get("signals")):
+        reply = merge_reply_with_footer(reply, support_footer_text())
+        risk_level = "elevated"
+        support_appended = True
+
+    append_chat_turn(
+        session_id=session_id,
+        user_id=req.user_id,
+        user_message=latest,
+        assistant_message=reply,
+        crisis=False,
+        model=llm.model,
+        signals=prep.get("signals"),
+        qdrant_chunks_used=len(qdrant_chunks),
+        neo4j_episodes_used=len(neo4j_episodes),
+        mood=req.mood,
+    )
+
     return ChatResponse(
         response=reply,
         crisis=False,
@@ -286,6 +374,8 @@ async def chat(req: ChatRequest):
         rag_snippets=_clip_snippets(qdrant_chunks),
         session_id=session_id,
         signals=prep.get("signals"),
+        risk_level=risk_level,
+        support_resources_appended=support_appended,
     )
 
 
@@ -305,6 +395,9 @@ async def chat_stream(req: ChatRequest):
 
     from pipeline.http_chat_engine import prepare_chat_round_safe
 
+    stream_session_id = (req.session_id or "").strip() or str(uuid.uuid4())
+    past_digest = _past_memory_digest(req.user_id, stream_session_id)
+
     prep = prepare_chat_round_safe(
         messages=[{"role": m.role, "content": m.content} for m in req.messages],
         mood=req.mood,
@@ -312,18 +405,47 @@ async def chat_stream(req: ChatRequest):
         min_context_score=req.min_context_score,
         neo4j_episodes=neo4j_episodes,
         extra_client_instructions=req.system,
+        past_sessions_digest=past_digest or None,
     )
 
     llm = get_llm()
     history = [{"role": m.role, "content": m.content} for m in req.messages]
 
+    append_footer = should_append_support_footer(prep.get("signals"))
+    footer_text = support_footer_text() if append_footer else ""
+
+    from pipeline.stage6_safety import check as safety_check
+    from safety.mh_output_guard import guard_assistant_reply
+
     def event_gen():
+        parts: list[str] = []
         for token in llm.stream_chat(
             messages=history,
             system=prep["system"],
             context_chunks=prep["context_chunks"],
         ):
-            yield f"data: {token}\n\n"
+            parts.append(token)
+        full = "".join(parts)
+        full, _ = guard_assistant_reply(
+            latest, full, prep.get("signals"), prep.get("signals_full")
+        )
+        safety = safety_check(latest, full)
+        if not safety["safe"]:
+            esc = safety["escalation_response"] or CRISIS_ESCALATION_MSG
+            yield f"data: {esc}\n\n"
+            yield "data: [DONE]\n\n"
+            return
+        if "\n" in full:
+            for ln in full.splitlines():
+                yield f"data: {ln}\n"
+            yield "\n"
+        else:
+            yield f"data: {full}\n\n"
+        if append_footer and footer_text:
+            yield "data: \n\ndata: ---\n"
+            for ln in footer_text.splitlines():
+                yield f"data: {ln}\n"
+            yield "\n"
         yield "data: [DONE]\n\n"
 
     return StreamingResponse(event_gen(), media_type="text/event-stream")
@@ -347,6 +469,52 @@ async def seed(payload: dict):
 def qdrant_info():
     from memory.semantic_store import collection_info
     return collection_info()
+
+
+@app.get("/debug/conversation-log")
+def conversation_log_debug():
+    """Shows where POST /chat writes; use if turns are missing (often file open in IDE on Windows)."""
+    from conversation_logger import resolved_counsel_eval_log_path, resolved_log_path
+
+    path = resolved_log_path()
+    n_sessions = 0
+    n_turns = 0
+    try:
+        if os.path.isfile(path):
+            import json as _json
+
+            with open(path, encoding="utf-8-sig") as f:
+                doc = _json.load(f)
+            n_sessions = len(doc.get("sessions") or [])
+            for s in doc.get("sessions") or []:
+                n_turns += len(s.get("turns") or [])
+    except Exception as e:
+        return {"path": path, "readable": False, "error": str(e)}
+
+    eval_path = resolved_counsel_eval_log_path()
+    n_eval_records = 0
+    eval_ok = False
+    try:
+        if os.path.isfile(eval_path):
+            import json as _json
+
+            with open(eval_path, encoding="utf-8-sig") as f:
+                ed = _json.load(f)
+            n_eval_records = len(ed.get("records") or [])
+            eval_ok = True
+    except Exception:
+        pass
+
+    return {
+        "path": path,
+        "readable": True,
+        "sessions": n_sessions,
+        "turns": n_turns,
+        "counsel_eval_path": eval_path,
+        "counsel_eval_records": n_eval_records,
+        "counsel_eval_readable": eval_ok,
+        "hint": "If turns stay 0 after chatting, close conversation_log.json in the editor or check the API terminal for [conversation_logger] errors.",
+    }
 
 
 if __name__ == "__main__":

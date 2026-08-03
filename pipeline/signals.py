@@ -44,6 +44,25 @@ _DISTRESS_SUBSTRINGS = (
     "burden",
     "cry",
     "crying",
+    # Major life stress (often co-occur with vulnerability; avoid trivial factual pivots)
+    "lost my job",
+    "lost your job",
+    "lost their job",
+    "got fired",
+    "was fired",
+    "i was fired",
+    "laid off",
+    "made redundant",
+    "unemployed",
+    "job loss",
+    "lost my home",
+    "can't pay rent",
+    "cant pay rent",
+    "grieving",
+    "passed away",
+    "broke up",
+    "breakup",
+    "divorce",
 )
 
 
@@ -95,6 +114,29 @@ def compute_signals(latest: str) -> dict[str, Any]:
     }
 
 
+def distress_heavy(sig: dict[str, Any], latest: str) -> bool:
+    """
+    True when the turn warrants extra caution: avoid unrelated factual content
+    (e.g. building heights) that could be misused when someone is strained.
+    """
+    t = (latest or "").lower()
+    if _hits(t, _DISTRESS_SUBSTRINGS):
+        return True
+    if sig.get("implicit_concern"):
+        return True
+    if sig.get("distress_lexicon_hits"):
+        return True
+    va = sig.get("va") or {}
+    em = (va.get("emotion") or "").lower()
+    try:
+        v = float(va.get("valence", 0.0))
+    except (TypeError, ValueError):
+        v = 0.0
+    if em in ("sadness", "fear", "anger") and v < -0.15:
+        return True
+    return False
+
+
 def slim_signals_for_api(s: dict[str, Any]) -> dict[str, Any]:
     """Compact JSON for clients / logs (omit large all_scores map)."""
     va = s["va"]
@@ -107,4 +149,5 @@ def slim_signals_for_api(s: dict[str, Any]) -> dict[str, Any]:
         "masking_language": s["masking_language"],
         "distress_lexicon_hits": s["distress_lexicon_hits"],
         "latent_need_note": s["latent_need_note"],
+        "distress_heavy": bool(s.get("distress_heavy", False)),
     }
