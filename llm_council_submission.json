@@ -1,0 +1,117 @@
+{
+  "format_version": "1.0",
+  "submission_type": "project",
+  "title": "MindBridge",
+  "tagline": "Multi-stage emotionally intelligent support pipeline with RAG, graph memory hooks, and safety-first HTTP API",
+  "abstract": "MindBridge is an assistive chat system that combines valence-arousal routing, multi-query semantic retrieval (Qdrant), optional episodic/procedural graph memory (Neo4j or in-process mock), NLI-style grounding signals, and crisis keyword handling. A FastAPI backend exposes /chat with Track B-style system prompts; a React frontend provides the primary interface. The design prioritizes empathetic, non-diagnostic support and explicit crisis escalation messaging.",
+  "repository_url": "",
+  "demo_url": "",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "",
+      "email": "",
+      "affiliation": "",
+      "role": "primary_contact"
+    }
+  ],
+  "keywords": [
+    "mental_health_support",
+    "rag",
+    "emotion_classification",
+    "fastapi",
+    "react",
+    "qdrant",
+    "neo4j",
+    "safety",
+    "multi_stage_pipeline"
+  ],
+  "llm_council_alignment": {
+    "summary": "Suitable as a single-agent application that could be extended with a council pattern for critique/synthesis of drafts; current stack uses one primary LLM (Qwen via DashScope or OpenRouter, or Ollama locally per config).",
+    "suggested_council_roles": [
+      "primary_responder",
+      "clinical_safety_reviewer",
+      "tone_and_clarity_editor"
+    ]
+  },
+  "architecture": {
+    "components": [
+      {
+        "name": "api_bridge",
+        "role": "FastAPI /chat and /chat/stream; crisis gate; wires Qdrant + Neo4j context + LLM"
+      },
+      {
+        "name": "pipeline/http_chat_engine",
+        "role": "Track B prep: signals, multi-query RAG, transcript digest, system prompt assembly"
+      },
+      {
+        "name": "pipeline/orchestrator",
+        "role": "Full MindBridgePipeline: VA router, memory resolve, IDP, generation, grounding, safety"
+      },
+      {
+        "name": "memory.semantic_store",
+        "role": "Qdrant vector store for knowledge chunks"
+      },
+      {
+        "name": "memory.episodic_graph",
+        "role": "Turn-level episodic log (mock list or Neo4j Turn nodes)"
+      },
+      {
+        "name": "memory.procedural_graph",
+        "role": "Session-level procedural profiles (mock or Neo4j UserProfile)"
+      },
+      {
+        "name": "frontend",
+        "role": "Vite + React chat UI with mood hints and wellness widgets"
+      }
+    ],
+    "default_models": {
+      "llm_primary": "Qwen via DashScope (qwen-turbo default) or OpenRouter (qwen/qwen-2.5-72b-instruct) or Ollama (qwen2.5)",
+      "embedder": "sentence-transformers all-MiniLM-L6-v2 (384-dim)",
+      "va_classifier": "j-hartmann/emotion-english-distilroberta-base",
+      "nli_grounding": "cross-encoder/nli-deberta-v3-small"
+    }
+  },
+  "reproduction": {
+    "backend": "uvicorn api_bridge:app --reload --port 8000",
+    "frontend": "cd frontend && npm install && npm run dev",
+    "env_notes": "Set QWEN_API_KEY or OPENROUTER_API_KEY (or Ollama for local). Optional: NEO4J_* for graph memory; QDRANT_HOST for persistent vectors.",
+    "health_check": "GET http://localhost:8000/health"
+  },
+  "ethics_and_safety": {
+    "crisis_handling": "Keyword-based crisis detection returns escalation message with helpline pointers; does not replace professional care.",
+    "limitations": [
+      "Not a medical or diagnostic tool",
+      "Crisis detection is heuristic; false negatives/positives possible",
+      "Mock graph memory is not durable across server restarts unless Neo4j is enabled"
+    ]
+  },
+  "optional_council_dev_llm_config": {
+    "kind": "LLMConfig",
+    "version": "0.1",
+    "metadata": {
+      "name": "mindbridge-qwen-openrouter",
+      "labels": {
+        "provider": "OpenAI-compatible"
+      }
+    },
+    "spec": {
+      "description": "Example OpenAI-compatible endpoint for MindBridge primary model (adjust base URL and model id to match your provider).",
+      "provider": {
+        "name": "OpenAI",
+        "openAISpec": {
+          "model": "qwen/qwen-2.5-72b-instruct",
+          "timeout": 120
+        }
+      },
+      "parameters": {
+        "temperature": 0.7,
+        "n": 1
+      }
+    }
+  },
+  "declarations": {
+    "third_party_data": "Optional HF corpus for RAG seeding; configure per deployment.",
+    "human_oversight_recommended": true
+  }
+}

@@ -134,6 +134,13 @@ body {
 
 /* ── Sidebar footer ── */
 .sidebar-footer { padding: 1.25rem; margin-top: auto; }
+.export-json-btn {
+  width: 100%; padding: 9px; margin-bottom: 0.5rem;
+  background: var(--accent-light); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); color: var(--accent); font-size: 13px; font-weight: 500;
+  cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s;
+}
+.export-json-btn:hover { background: #e8dccf; border-color: rgba(122, 92, 68, 0.25); }
 .clear-btn {
   width: 100%; padding: 9px; background: var(--bg2); border: 1px solid var(--border);
   border-radius: var(--radius-sm); color: var(--text2); font-size: 13px; cursor: pointer;

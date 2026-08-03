@@ -58,6 +58,48 @@ const SUGGESTIONS = [
   "Can we talk about stress?",
 ];
 
+/** Build council / competition JSON from on-screen chat (`text` → API-style `content`). */
+function buildTranscriptPayload(messages, sessionId, selectedMood) {
+  const toIso = (t) => {
+    if (!t) return undefined;
+    const d = t instanceof Date ? t : new Date(t);
+    return Number.isNaN(d.getTime()) ? undefined : d.toISOString();
+  };
+  const rows = messages
+    .filter((m) => m.role === "user" || m.role === "assistant")
+    .map((m) => {
+      const content = (m.text ?? "").trim();
+      const row = { role: m.role, content };
+      const ts = toIso(m.time);
+      if (ts) row.timestamp = ts;
+      return row;
+    });
+  return {
+    schema: "mindbridge.llm_council.transcript.v1",
+    exported_at: new Date().toISOString(),
+    session_id: sessionId || null,
+    mood_selected: selectedMood || null,
+    conversation: {
+      id: sessionId || "local-session",
+      messages: rows,
+    },
+    alternate_openai_format: {
+      messages: rows.map(({ role, content }) => ({ role, content })),
+    },
+  };
+}
+
+function downloadCouncilTranscriptJson(payload) {
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "council_competition_chat_transcript.json";
+  a.rel = "noopener";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 function BreathingWidget({ onClose }) {
   const phases = [
     { label: "Inhale",  duration: 4, color: "#a5d4c4" },
@@ -276,6 +318,12 @@ export default function App() {
 
   const formatTime = (d) => d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
+  const exportChatJson = () => {
+    const sid = sessionStorage.getItem("mindbridge_session_id") || "";
+    const payload = buildTranscriptPayload(messages, sid, selectedMood);
+    downloadCouncilTranscriptJson(payload);
+  };
+
   return (
     <div className="app">
       {activeWidget === "breathe"   && <BreathingWidget onClose={() => setActiveWidget(null)} />}
@@ -349,6 +397,7 @@ export default function App() {
         </div>
 
         <div className="sidebar-footer">
+          <button type="button" className="export-json-btn" onClick={exportChatJson}>Export chat as JSON</button>
           <button className="clear-btn" onClick={clearChat}>Start new conversation</button>
           <p className="disclaimer">MindBridge is an AI assistant, not a substitute for professional care. In crisis, call or text 988.</p>
         </div>
@@ -373,6 +422,7 @@ export default function App() {
           <div className="header-actions">
             <button className="icon-btn" title="Breathing exercise" onClick={() => setActiveWidget("breathe")}>🌬️</button>
             <button className="icon-btn" title="Grounding exercise" onClick={() => setActiveWidget("grounding")}>🌿</button>
+            <button className="icon-btn" title="Download chat as JSON (for LLM council / competition)" onClick={exportChatJson}>⬇</button>
             <button className="icon-btn" onClick={clearChat} title="New chat">↺</button>
           </div>
         </header>

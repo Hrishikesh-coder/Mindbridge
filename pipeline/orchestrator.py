@@ -1,6 +1,6 @@
-# pipeline/orchestrator.py
 import uuid
 import config
+import logging
 
 from models.embedder         import Embedder
 from models.llm_client       import LLMClient
@@ -17,19 +17,25 @@ from pipeline.stage6_safety      import check
 
 class MindBridgePipeline:
     def __init__(self):
-        print("Loading models (first run may take a minute)...")
+        print("🚀 Loading MindBridge models (this may take a minute)...")
 
+        # Core Models (Always Load)
         self.embedder   = Embedder()
         self.llm        = LLMClient()
-
-        self.episodic   = EpisodicGraph()
         self.semantic   = SemanticStore(self.embedder)
-        self.procedural = ProceduralGraph()
 
-        # NOTE: Seeding is now handled separately via data/seed.py 
-        # to ensure fast startup and persistent memory storage.
+        # Graph Memory (Try to load, but skip if Neo4j is down)
+        try:
+            print("🔗 Connecting to Episodic Graph...")
+            self.episodic   = EpisodicGraph()
+            print("🔗 Connecting to Procedural Graph...")
+            self.procedural = ProceduralGraph()
+        except Exception as e:
+            print(f"⚠️ Neo4j not detected. Skipping Graph Memory for this session. (Error: {e})")
+            self.episodic   = None
+            self.procedural = None
 
-        print("MindBridge pipeline ready.")
+        print("✅ MindBridge pipeline ready.")
 
     def run(
         self,
@@ -46,11 +52,12 @@ class MindBridgePipeline:
         va = route(user_text)
 
         # Stage 2: Memory Resolve (Context Retrieval)
+        # We pass None for episodic/procedural if they didn't load
         memory = resolve(
             session_id  = session_id,
             user_text   = user_text,
             va_result   = va,
-            episodic    = self.episodic,
+            episodic    = self.episodic, 
             semantic    = self.semantic,
             procedural  = self.procedural,
         )
@@ -68,24 +75,31 @@ class MindBridgePipeline:
         )
 
         # Stage 5: Grounding Guard (Surgical Span Check)
-        grounding = ground(gen["raw_response"], memory["docs"])
+        # Passing memory["docs"] retrieved from Qdrant (Semantic Store)
+        grounding = ground(gen["raw_response"], memory.get("docs", []))
 
         # Stage 6: Safety Gate (Crisis Keywords)
         safety = check(user_text, grounding["final_response"])
 
         # Stage 7: State Update (Graph Evolution)
-        self.episodic.add_turn(
-            session_id = session_id,
-            turn_num   = turn_num,
-            user_text  = user_text,
-            emotion    = va["emotion"],
-            valence    = va["valence"],
-            arousal    = va["arousal"],
-        )
-        
-        # Update procedural behavioral profile
-        retrieved_tags = list({tag for doc in memory["docs"] for tag in doc.get("tags", [])})
-        self.procedural.update(session_id, va["emotion"], retrieved_tags)
+        # ONLY update if Neo4j was successfully connected
+        if self.episodic:
+            try:
+                self.episodic.add_turn(
+                    session_id = session_id,
+                    turn_num   = turn_num,
+                    user_text  = user_text,
+                    emotion    = va["emotion"],
+                    valence    = va["valence"],
+                    arousal    = va["arousal"],
+                )
+                
+                # Update procedural behavioral profile
+                retrieved_tags = list({tag for doc in memory.get("docs", []) for tag in doc.get("tags", [])})
+                if self.procedural:
+                    self.procedural.update(session_id, va["emotion"], retrieved_tags)
+            except Exception as e:
+                print(f"⚠️ Graph update failed: {e}")
 
         # Select final output based on safety and grounding results
         final_response = (
@@ -107,5 +121,7 @@ class MindBridgePipeline:
         }
 
     def close(self):
-        self.episodic.close()
-        self.procedural.close()
+        if self.episodic:
+            self.episodic.close()
+        if self.procedural:
+            self.procedural.close()
