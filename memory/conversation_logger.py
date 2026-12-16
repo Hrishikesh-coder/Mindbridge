@@ -29,7 +29,7 @@ def resolved_counsel_eval_log_path() -> str:
 
 
 def _log_path() -> str:
-    base = os.path.dirname(os.path.abspath(__file__))
+    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     override = (os.getenv("CONVERSATION_LOG_PATH") or "").strip()
     if override:
         p = override if os.path.isabs(override) else os.path.join(base, override)
@@ -40,7 +40,7 @@ def _log_path() -> str:
 
 
 def _counsel_eval_path() -> str:
-    base = os.path.dirname(os.path.abspath(__file__))
+    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     override = (os.getenv("COUNSEL_EVAL_LOG_PATH") or "").strip()
     if override:
         p = override if os.path.isabs(override) else os.path.join(base, override)

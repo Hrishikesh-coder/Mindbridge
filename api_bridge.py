@@ -42,7 +42,7 @@ from safety.crisis_india import (
     support_footer_text,
 )
 
-from conversation_logger import append_chat_turn, past_sessions_digest_for_user
+from memory.conversation_logger import append_chat_turn, past_sessions_digest_for_user
 
 app = FastAPI(title="MindBridge API", version="3.0.0")
 
@@ -461,7 +461,7 @@ def qdrant_info():
 @app.get("/debug/conversation-log")
 def conversation_log_debug():
     """Shows where POST /chat writes; use if turns are missing (often file open in IDE on Windows)."""
-    from conversation_logger import resolved_counsel_eval_log_path, resolved_log_path
+    from memory.conversation_logger import resolved_counsel_eval_log_path, resolved_log_path
 
     path = resolved_log_path()
     n_sessions = 0

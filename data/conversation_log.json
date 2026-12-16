@@ -1,7 +1,0 @@
-{
-  "project": "MindBridge",
-  "schema_version": 1,
-  "description": "User and assistant messages for submission or evaluation. New turns are appended by the API on each POST /chat.",
-  "updated_at_utc": null,
-  "sessions": []
-}

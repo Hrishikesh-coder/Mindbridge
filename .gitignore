@@ -1,7 +1,36 @@
-venv/
+# Python
 __pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
 node_modules/
 frontend/node_modules/
+frontend/dist/
+.vite/
+
+# Environment & Secrets
 .env
-.pytest_cache/
+.env.local
+.env.*.local
+
+# Generated Runtime, Benchmark & Eval Outputs
+benchmarks/results/
+evals/results/
+data/conversation_log.json
+data/counsel_eval_records.json
 *.tmp
+*.log
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

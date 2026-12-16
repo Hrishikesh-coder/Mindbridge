@@ -64,6 +64,3 @@ processed one after another and extra users only add queueing time. Measured cau
 
 Real-LLM TTFT and end-to-end latency have not been measured yet: no API key was available for this
 run. Use `python loadtest/run.py --llm real`.
-
-> `benchmark.py` in the repo root drives the app through `httpx.ASGITransport` (in-process, no socket,
-> no HTTP server). It does not measure gateway latency, and its numbers should not be quoted.
