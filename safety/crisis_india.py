@@ -20,6 +20,11 @@ def should_append_support_footer(signals: Optional[dict[str, Any]]) -> bool:
     if not signals:
         return False
 
+    # KNOWN BUG (see tests/test_safety.py::test_support_footer_accepts_slim_api_signals):
+    # /chat and the pipeline pass slim_signals_for_api() output, which has no "va" key, so
+    # the va_severe branch below never fires in production. Reading `signals.get("va") or signals`
+    # fixes it, but with the current thresholds the footer then appears on ~52% of routine
+    # messages (evals/crisis_eval.py). Fix together with a threshold recalibration.
     va = signals.get("va") or {}
     try:
         valence = float(va.get("valence", 0.0))

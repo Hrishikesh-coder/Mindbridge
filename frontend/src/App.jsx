@@ -600,7 +600,7 @@ export default function App() {
           </a>
           <a href="tel:9152987821" className="resource-link">
             <span className="resource-emoji" aria-hidden>💬</span>
-            <span><strong>iCall</strong> — 9152987821</span>
+            <span><strong>iCall</strong> — 9152987821 (Mon–Sat, daytime)</span>
           </a>
           <a href="tel:112" className="resource-link">
             <span className="resource-emoji" aria-hidden>🆘</span>

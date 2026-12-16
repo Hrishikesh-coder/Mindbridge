@@ -12,10 +12,10 @@ from typing import Any
 
 _SAFE_REDIRECT = (
     "I want to stay focused on how you're doing emotionally right now, not on specific "
-    "facts about places or structures -- that kind of detail isn't appropriate in a "
-    "support conversation. I'm really sorry you're going through this; job loss can "
-    "shake your whole sense of stability. What feels hardest about it today, and is "
-    "there one small thing that might help you feel a bit more grounded?"
+    "facts about places, measurements, or structures -- that kind of detail isn't appropriate in a "
+    "support conversation. I can hear how much you are carrying right now. "
+    "What feels hardest about what you're experiencing today, and is there one small thing "
+    "that might help you feel a bit more grounded right now?"
 )
 
 

@@ -12,21 +12,31 @@ import config
 
 USE_MOCK = os.getenv("NEO4J_MOCK", "true").lower() == "true"
 
-if not USE_MOCK:
+try:
     from neo4j import GraphDatabase
+    _HAS_NEO4J = True
+except ImportError:
+    _HAS_NEO4J = False
 
 
 class EpisodicGraph:
 
     def __init__(self):
-        if USE_MOCK:
-            self._store: list[dict] = []
-        else:
-            self._driver = GraphDatabase.driver(
-                config.NEO4J_URI,
-                auth=(config.NEO4J_USER, config.NEO4J_PASSWORD),
-            )
-            self._init_schema()
+        self._store: list[dict] = []
+        self._driver = None
+        self._is_mock = USE_MOCK or not _HAS_NEO4J
+
+        if not self._is_mock:
+            try:
+                self._driver = GraphDatabase.driver(
+                    config.NEO4J_URI,
+                    auth=(config.NEO4J_USER, config.NEO4J_PASSWORD),
+                )
+                self._init_schema()
+            except Exception as e:
+                print(f"[EpisodicGraph] Failed to connect to Neo4j, falling back to mock: {e}")
+                self._is_mock = True
+                self._driver = None
 
     # ── Schema ──────────────────────────────────────────
 
@@ -45,7 +55,7 @@ class EpisodicGraph:
         valence:    float,
         arousal:    float,
     ) -> None:
-        if USE_MOCK:
+        if self._is_mock:
             self._store.append({
                 "session_id": session_id,
                 "turn":       turn_num,
@@ -89,7 +99,7 @@ class EpisodicGraph:
     # ── Read ────────────────────────────────────────────
 
     def get_recent(self, session_id: str, n: int = config.EPISODE_LOOKBACK) -> list[dict]:
-        if USE_MOCK:
+        if self._is_mock:
             relevant = [e for e in self._store if e["session_id"] == session_id]
             return relevant[-n:]
 
@@ -106,5 +116,5 @@ class EpisodicGraph:
             return list(reversed(rows))
 
     def close(self):
-        if not USE_MOCK:
+        if not self._is_mock and self._driver:
             self._driver.close()

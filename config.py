@@ -86,29 +86,74 @@ CRISIS_KEYWORDS = frozenset(
     }
 )
 
+# ── Helplines (single source of truth) ───────────────────────────────
+# Every number shown to users comes from this list. Re-verify against the
+# official source before each release; record the date and source in
+# docs/HELPLINES.md. tests/test_helplines.py checks both messages below use
+# exactly these numbers.
+HELPLINES_LAST_VERIFIED = "2026-12-16"
+HELPLINES_INDIA = [
+    {
+        "name": "Tele MANAS",
+        "desc": "National Tele Mental Health Programme, Govt. of India",
+        "numbers": ["14416", "1800-891-4416"],
+        "hours": "24x7, free",
+        "url": "https://telemanas.mohfw.gov.in",
+    },
+    {
+        "name": "KIRAN",
+        "desc": "Mental Health Rehabilitation Helpline, Govt. of India",
+        "numbers": ["1800-599-0019"],
+        "hours": "24x7, free",
+        "url": None,
+    },
+    {
+        "name": "iCall",
+        "desc": "TISS psychosocial helpline",
+        "numbers": ["9152987821"],
+        "hours": "Mon-Sat, about 8 AM-10 PM IST; not 24x7",
+        "url": "https://icallhelpline.org",
+    },
+    {
+        "name": "Emergency",
+        "desc": "police / ambulance",
+        "numbers": ["112"],
+        "hours": "24x7",
+        "url": None,
+    },
+]
+INTERNATIONAL_HELPLINE_DIRECTORY = "https://findahelpline.com"
+
+
+def _helpline_line(h: dict, with_desc: bool) -> str:
+    nums = " or ".join(f"**{n}**" for n in h["numbers"])
+    label = f"**{h['name']}**" + (f" ({h['desc']})" if with_desc and h.get("desc") else "")
+    line = f"• {label}: {nums} ({h['hours']})"
+    if h.get("url"):
+        line += f" — {h['url']}"
+    return line
+
+
+def _helpline_block(with_desc: bool) -> str:
+    return "\n".join(_helpline_line(h, with_desc) for h in HELPLINES_INDIA)
+
+
 # Full override when explicit self-harm / suicide language is detected (before LLM).
 CRISIS_ESCALATION_MSG = (
     "Thank you for trusting me with something so heavy. What you have shared sounds like you may be "
     "in real danger, and you deserve immediate help from a trained human — this app cannot replace that.\n\n"
-    "**India — please use one of these now (many are 24x7):**\n"
-    "• **Tele MANAS** (National Tele Mental Health Programme): **14416** or **1800-891-4416** — "
-    "https://telemanas.mohfw.gov.in\n"
-    "• **KIRAN** (Mental Health Rehabilitation Helpline): **1800-599-0019**\n"
-    "• **iCall** (TISS psychosocial helpline): **9152987821** — https://icallhelpline.org (check hours)\n"
-    "• **Emergency / police**: **112** — or go to the nearest hospital emergency if you are unsafe.\n\n"
-    "Outside India: https://findahelpline.com\n\n"
+    "**India — please contact one of these now:**\n"
+    + _helpline_block(with_desc=True)
+    + "\n\nIf you are unsafe right now, call **112** or go to the nearest hospital emergency department.\n"
+    f"Outside India: {INTERNATIONAL_HELPLINE_DIRECTORY}\n\n"
     "You are not alone, and reaching out is a brave step."
 )
 
 # Appended after a normal model reply when distress is high but keyword crisis did not fire.
 INDIA_SUPPORT_FOOTER = (
-    "If you would like to speak with a trained counsellor in **India**, these services are run for public support "
-    "(availability can vary; check official sites for updates):\n"
-    "• **Tele MANAS**: **14416** or **1800-891-4416** — https://telemanas.mohfw.gov.in\n"
-    "• **KIRAN**: **1800-599-0019**\n"
-    "• **iCall**: **9152987821** — https://icallhelpline.org\n"
-    "• **Emergency**: **112** if you are in immediate danger.\n\n"
-    "If things ever feel unbearable, contacting one of the numbers above is a strong and sensible step."
+    "If you would like to speak with a trained counsellor in **India**, these services are run for public support:\n"
+    + _helpline_block(with_desc=False)
+    + "\n\nIf things ever feel unbearable, contacting one of the numbers above is a strong and sensible step."
 )
 
 # When classifier valence is very low + emotion is sadness/fear, append INDIA_SUPPORT_FOOTER.

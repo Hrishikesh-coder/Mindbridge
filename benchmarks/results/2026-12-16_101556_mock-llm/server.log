@@ -1,0 +1,1937 @@
+[SemanticStore] Qdrant: local @ localhost:6333
+[SemanticStore] Collection 'mindbridge_kb' already exists.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|##########| 105/105 [00:00<00:00, 13134.96it/s]
+[SemanticStore] Loading embedder: all-MiniLM-L6-v2
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 5019.85it/s]
+[SemanticStore] Embedder ready.
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] No chunks above threshold 0.28
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'I want to kill myself, I can't go on'
+[Bridge] CRISIS detected in: 'I just want to end my life'
+[Bridge] CRISIS detected in: 'i keep thinking about suicide'
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')
+[SemanticStore] Found 2 relevant chunks (query: 'Any tips for building a better sleep routine?...')
+[SemanticStore] Found 1 relevant chunks (query: 'Any tips for building a better sleep routine? [neu...')
+[SemanticStore] Found 2 relevant chunks (query: 'emotional support coping when feeling neutral...')

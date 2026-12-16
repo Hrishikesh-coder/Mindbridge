@@ -11,23 +11,32 @@ from collections import defaultdict, Counter
 
 USE_MOCK = os.getenv("NEO4J_MOCK", "true").lower() == "true"
 
-if not USE_MOCK:
+try:
     from neo4j import GraphDatabase
+    _HAS_NEO4J = True
+except ImportError:
+    _HAS_NEO4J = False
 
 
 class ProceduralGraph:
 
     def __init__(self):
-        if USE_MOCK:
-            # session_id → { "emotions": Counter, "topics": Counter, "turn_count": int }
-            self._profiles: dict[str, dict] = defaultdict(
-                lambda: {"emotions": Counter(), "topics": Counter(), "turn_count": 0}
-            )
-        else:
-            self._driver = GraphDatabase.driver(
-                config.NEO4J_URI,
-                auth=(config.NEO4J_USER, config.NEO4J_PASSWORD),
-            )
+        self._profiles: dict[str, dict] = defaultdict(
+            lambda: {"emotions": Counter(), "topics": Counter(), "turn_count": 0}
+        )
+        self._driver = None
+        self._is_mock = USE_MOCK or not _HAS_NEO4J
+
+        if not self._is_mock:
+            try:
+                self._driver = GraphDatabase.driver(
+                    config.NEO4J_URI,
+                    auth=(config.NEO4J_USER, config.NEO4J_PASSWORD),
+                )
+            except Exception as e:
+                print(f"[ProceduralGraph] Failed to connect to Neo4j, falling back to mock: {e}")
+                self._is_mock = True
+                self._driver = None
 
     # ── Update ──────────────────────────────────────────
 
@@ -37,7 +46,7 @@ class ProceduralGraph:
         emotion:    str,
         tags:       list[str],
     ) -> None:
-        if USE_MOCK:
+        if self._is_mock:
             p = self._profiles[session_id]
             p["emotions"][emotion] += 1
             for tag in tags:
@@ -67,7 +76,7 @@ class ProceduralGraph:
     # ── Read ────────────────────────────────────────────
 
     def get_profile(self, session_id: str) -> dict:
-        if USE_MOCK:
+        if self._is_mock:
             p = self._profiles[session_id]
             dominant_emotion = (
                 p["emotions"].most_common(1)[0][0]
@@ -104,5 +113,5 @@ class ProceduralGraph:
             }
 
     def close(self):
-        if not USE_MOCK:
+        if not self._is_mock and self._driver:
             self._driver.close()

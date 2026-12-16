@@ -37,27 +37,58 @@ _ASSUMPTION_PROMPT = (
 )
 
 
-def probe(user_text: str, llm: LLMClient) -> dict:
+def probe(
+    user_text: str,
+    llm: LLMClient | None = None,
+    va_result: dict | None = None,
+    use_llm: bool = False,
+) -> dict:
     """
-    Returns:
-        {
-            "divergence_score": float,   # 0 (identical) → 1 (completely different)
-            "implicit_flag":    bool,    # True if divergence exceeds threshold
-            "explicit_extract": str,
-            "assumption_extract": str,
+    Evaluates implicit emotional divergence / masking language.
+    By default (use_llm=False), uses fast, sub-millisecond local heuristics
+    (matching Russell's circumplex V-A + masking lexicon) to satisfy the sub-1200ms latency budget.
+    If use_llm=True and llm is provided, executes dual-prompt contrastive extraction.
+    """
+    if use_llm and llm is not None:
+        explicit = llm.generate(_EXPLICIT_PROMPT.format(text=user_text), max_tokens=80)
+        assumption = llm.generate(_ASSUMPTION_PROMPT.format(text=user_text), max_tokens=80)
+        divergence = _jaccard_divergence(explicit, assumption)
+        implicit_flag = divergence >= config.IDP_DIVERGENCE_THRESHOLD
+        return {
+            "divergence_score": divergence,
+            "implicit_flag": implicit_flag,
+            "explicit_extract": explicit,
+            "assumption_extract": assumption,
         }
-    """
-    explicit   = llm.generate(_EXPLICIT_PROMPT.format(text=user_text),   max_tokens=80)
-    assumption = llm.generate(_ASSUMPTION_PROMPT.format(text=user_text), max_tokens=80)
 
-    divergence = _jaccard_divergence(explicit, assumption)
+    # Fast heuristic path: sub-millisecond local detection
+    from pipeline.signals import _MASKING_SUBSTRINGS, _DISTRESS_SUBSTRINGS, _hits
 
-    # Also flag based on V-A heuristic (called from orchestrator, passed in)
-    implicit_flag = divergence >= config.IDP_DIVERGENCE_THRESHOLD
+    t = user_text.lower()
+    masking_hits = _hits(t, _MASKING_SUBSTRINGS)
+    distress_hits = _hits(t, _DISTRESS_SUBSTRINGS)
+
+    valence = float(va_result.get("valence", 0.0)) if va_result else 0.0
+    emotion = str(va_result.get("emotion", "neutral")).lower() if va_result else "neutral"
+
+    # Surface positive/flat emotion masking deeper pain
+    bright_labels = {"joy", "neutral", "surprise"}
+    is_masked = bool(emotion in bright_labels and (masking_hits or distress_hits))
+    is_strained = bool(valence < config.VA_IMPLICIT_DISTRESS_VALENCE and distress_hits)
+
+    implicit_flag = is_masked or is_strained
+    divergence_score = 0.65 if implicit_flag else (0.25 if (masking_hits or distress_hits) else 0.0)
+
+    explicit_note = f"Stated emotion: {emotion}" if va_result else "Literal text"
+    assumption_note = (
+        f"Masking detected ({', '.join(masking_hits)})"
+        if masking_hits
+        else ("Distress lexicon hit" if distress_hits else "Aligned affect")
+    )
 
     return {
-        "divergence_score":   divergence,
-        "implicit_flag":      implicit_flag,
-        "explicit_extract":   explicit,
-        "assumption_extract": assumption,
+        "divergence_score": divergence_score,
+        "implicit_flag": implicit_flag,
+        "explicit_extract": explicit_note,
+        "assumption_extract": assumption_note,
     }

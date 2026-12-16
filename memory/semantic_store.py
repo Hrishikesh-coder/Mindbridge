@@ -81,6 +81,38 @@ def _get_qdrant():
     return _qdrant
 
 
+def _point_id(doc_id) -> str:
+    """
+    Qdrant point IDs must be an unsigned int or a UUID. Dataset IDs such as
+    '6c85c8c7a6e5112e' are neither, so derive a stable UUIDv5 from them
+    (re-seeding the same doc overwrites instead of duplicating). The original
+    ID is kept in the payload as 'doc_id'.
+    """
+    import uuid
+
+    if doc_id is None or doc_id == "":
+        return str(uuid.uuid4())
+    try:
+        return str(uuid.UUID(str(doc_id)))
+    except ValueError:
+        return str(uuid.uuid5(uuid.NAMESPACE_URL, f"mindbridge:{doc_id}"))
+
+
+def _query(client, vector, limit: int, score_threshold: Optional[float]):
+    """
+    Nearest-neighbour search. Uses query_points (qdrant-client >= 1.10);
+    the legacy client.search() was removed in newer clients, and because callers
+    swallow exceptions, using it silently disabled retrieval.
+    """
+    return client.query_points(
+        collection_name=QDRANT_COLLECTION,
+        query=vector,
+        limit=limit,
+        score_threshold=score_threshold,
+        with_payload=True,
+    ).points
+
+
 class SemanticStore:
     """Class interface used by the pipeline while sharing module singletons."""
 
@@ -104,35 +136,33 @@ class SemanticStore:
         top_k: int = MEMORY_TOP_K,
         score_threshold: float = MEMORY_SCORE_THRESHOLD,
     ) -> List[dict]:
-        """Return structured docs for stage2/stage4 pipeline use."""
-        client = _get_qdrant()
-        vector = self._encode(query)
+        """Return structured docs for stage2/stage4 pipeline use. Returns [] gracefully on failure."""
+        try:
+            client = _get_qdrant()
+            vector = self._encode(query)
 
-        results = client.search(
-            collection_name=QDRANT_COLLECTION,
-            query_vector=vector,
-            limit=top_k,
-            score_threshold=score_threshold,
-            with_payload=True,
-        )
+            results = _query(client, vector, top_k, score_threshold)
 
-        docs: List[dict] = []
-        for hit in results:
-            payload = hit.payload or {}
-            text = payload.get("text") or payload.get("content", "")
-            if not text:
-                continue
-            docs.append(
-                {
-                    "id": str(getattr(hit, "id", "")),
-                    "text": text,
-                    "tags": payload.get("tags", []),
-                    "source": payload.get("source", "unknown"),
-                    "metadata": payload.get("metadata", {}),
-                    "score": round(float(getattr(hit, "score", 0.0)), 4),
-                }
-            )
-        return docs
+            docs: List[dict] = []
+            for hit in results:
+                payload = hit.payload or {}
+                text = payload.get("text") or payload.get("content", "")
+                if not text:
+                    continue
+                docs.append(
+                    {
+                        "id": payload.get("doc_id") or str(getattr(hit, "id", "")),
+                        "text": text,
+                        "tags": payload.get("tags", []),
+                        "source": payload.get("source", "unknown"),
+                        "metadata": payload.get("metadata", {}),
+                        "score": round(float(getattr(hit, "score", 0.0)), 4),
+                    }
+                )
+            return docs
+        except Exception as e:
+            print(f"[SemanticStore] retrieve failed gracefully: {e}")
+            return []
 
     def seed(self, documents: List[dict], batch_size: int = 64) -> int:
         """Seed structured documents into Qdrant."""
@@ -149,15 +179,17 @@ class SemanticStore:
 
             points = []
             for doc, vector in zip(batch_docs, vectors):
+                doc_id = doc.get("id")
                 payload = {
                     "text": doc.get("text", ""),
                     "tags": doc.get("tags", []),
                     "source": doc.get("source", "hf_dataset"),
                     "metadata": doc.get("metadata", {}),
+                    "doc_id": str(doc_id) if doc_id is not None else None,
                 }
                 points.append(
                     PointStruct(
-                        id=doc.get("id") or str(uuid.uuid4()),
+                        id=_point_id(doc_id),
                         vector=vector,
                         payload=payload,
                     )
@@ -191,13 +223,7 @@ def search_similar(
         client  = _get_qdrant()
         vector  = embed_text(query)
 
-        results = client.search(
-            collection_name=QDRANT_COLLECTION,
-            query_vector=vector,
-            limit=top_k,
-            score_threshold=score_threshold,
-            with_payload=True,
-        )
+        results = _query(client, vector, top_k, score_threshold)
 
         chunks = []
         for hit in results:

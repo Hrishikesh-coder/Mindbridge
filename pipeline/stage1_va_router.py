@@ -19,12 +19,25 @@ _EMOTION_TO_VA: dict[str, tuple[float, float]] = {
     "anger":    (-0.60,  0.80),
 }
 
-# Load once at import time
-_classifier = hf_pipeline(
-    "text-classification",
-    model=config.VA_MODEL,
-    top_k=None,
-)
+# Load lazily on first call
+_classifier = None
+
+
+def _get_classifier():
+    global _classifier
+    if _classifier is None:
+        try:
+            from transformers import pipeline as hf_pipeline
+
+            _classifier = hf_pipeline(
+                "text-classification",
+                model=config.VA_MODEL,
+                top_k=None,
+            )
+        except Exception as e:
+            print(f"[VARouter] Emotion classifier unavailable, using heuristic fallback: {e}")
+            _classifier = False
+    return _classifier if _classifier is not False else None
 
 
 def route(text: str) -> dict:
@@ -38,18 +51,42 @@ def route(text: str) -> dict:
             "all_scores": dict,       # full label → score map
         }
     """
-    results: list[dict] = _classifier(text)[0]
-    # sort descending by score
-    results_sorted = sorted(results, key=lambda x: x["score"], reverse=True)
-    top            = results_sorted[0]
-    label          = top["label"].lower()
-    confidence     = round(top["score"], 4)
-    valence, arousal = _EMOTION_TO_VA.get(label, (0.0, 0.0))
+    classifier = _get_classifier()
+    if classifier is not None:
+        try:
+            results: list[dict] = classifier(text)[0]
+            results_sorted = sorted(results, key=lambda x: x["score"], reverse=True)
+            top = results_sorted[0]
+            label = top["label"].lower()
+            confidence = round(top["score"], 4)
+            valence, arousal = _EMOTION_TO_VA.get(label, (0.0, 0.0))
+            return {
+                "emotion": label,
+                "confidence": confidence,
+                "valence": valence,
+                "arousal": arousal,
+                "all_scores": {r["label"].lower(): round(r["score"], 4) for r in results},
+            }
+        except Exception as e:
+            print(f"[VARouter] Inference failed, using fallback: {e}")
 
+    # Fallback heuristic
+    t = text.lower()
+    label = "neutral"
+    if any(w in t for w in ["sad", "depressed", "hopeless", "cry", "grief", "hurts"]):
+        label = "sadness"
+    elif any(w in t for w in ["anxious", "scared", "fear", "panic", "worried"]):
+        label = "fear"
+    elif any(w in t for w in ["angry", "mad", "furious", "hate"]):
+        label = "anger"
+    elif any(w in t for w in ["happy", "glad", "joy", "great", "excited"]):
+        label = "joy"
+
+    valence, arousal = _EMOTION_TO_VA.get(label, (0.0, 0.0))
     return {
-        "emotion":    label,
-        "confidence": confidence,
-        "valence":    valence,
-        "arousal":    arousal,
-        "all_scores": {r["label"].lower(): round(r["score"], 4) for r in results},
+        "emotion": label,
+        "confidence": 0.5,
+        "valence": valence,
+        "arousal": arousal,
+        "all_scores": {label: 0.5, "neutral": 0.5},
     }

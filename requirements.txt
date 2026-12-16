@@ -9,7 +9,7 @@ requests>=2.31.0
 
 # Neo4j driver
 neo4j>=5.19.0
-qdrant-client>=1.9.0
+qdrant-client>=1.10.0,<1.22  # server is pinned to v1.20 in CI; keep within one minor
 
 # Local embedding model (downloads ~90MB model on first run)
 sentence-transformers>=3.0.0

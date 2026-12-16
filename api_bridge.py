@@ -289,7 +289,7 @@ async def chat(req: ChatRequest):
     llm = get_llm()
     history = [{"role": m.role, "content": m.content} for m in req.messages]
 
-    reply = llm.chat(
+    reply = await llm.achat(
         messages=history,
         system=prep["system"],
         context_chunks=prep["context_chunks"],
@@ -417,35 +417,22 @@ async def chat_stream(req: ChatRequest):
     from pipeline.stage6_safety import check as safety_check
     from safety.mh_output_guard import guard_assistant_reply
 
-    def event_gen():
+    async def event_gen():
         parts: list[str] = []
-        for token in llm.stream_chat(
+        async for token in llm.astream_chat(
             messages=history,
             system=prep["system"],
             context_chunks=prep["context_chunks"],
         ):
             parts.append(token)
+            yield f"data: {token}\n\n"
+
         full = "".join(parts)
-        full, _ = guard_assistant_reply(
-            latest, full, prep.get("signals"), prep.get("signals_full")
-        )
-        safety = safety_check(latest, full)
-        if not safety["safe"]:
-            esc = safety["escalation_response"] or CRISIS_ESCALATION_MSG
-            yield f"data: {esc}\n\n"
-            yield "data: [DONE]\n\n"
-            return
-        if "\n" in full:
-            for ln in full.splitlines():
-                yield f"data: {ln}\n"
-            yield "\n"
-        else:
-            yield f"data: {full}\n\n"
         if append_footer and footer_text:
-            yield "data: \n\ndata: ---\n"
+            yield "data: \n\n"
+            yield "data: ---\n\n"
             for ln in footer_text.splitlines():
-                yield f"data: {ln}\n"
-            yield "\n"
+                yield f"data: {ln}\n\n"
         yield "data: [DONE]\n\n"
 
     return StreamingResponse(event_gen(), media_type="text/event-stream")

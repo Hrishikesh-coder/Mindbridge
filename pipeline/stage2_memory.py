@@ -15,9 +15,9 @@ def resolve(
     session_id:  str,
     user_text:   str,
     va_result:   dict,
-    episodic:    EpisodicGraph,
-    semantic:    SemanticStore,
-    procedural:  ProceduralGraph,
+    episodic:    EpisodicGraph | None = None,
+    semantic:    SemanticStore | None = None,
+    procedural:  ProceduralGraph | None = None,
 ) -> dict:
     """
     Returns:
@@ -28,14 +28,18 @@ def resolve(
         }
     """
     # 1. pull recent episodic turns
-    episodes = episodic.get_recent(session_id, n=config.EPISODE_LOOKBACK)
+    episodes = episodic.get_recent(session_id, n=config.EPISODE_LOOKBACK) if episodic else []
 
     # 2. semantic retrieval — bias query with detected emotion
-    enriched_query = f"{user_text} [emotion: {va_result['emotion']}]"
-    docs = semantic.retrieve(enriched_query, top_k=config.MEMORY_TOP_K)
+    enriched_query = f"{user_text} [emotion: {va_result.get('emotion', 'neutral')}]"
+    docs = semantic.retrieve(enriched_query, top_k=config.MEMORY_TOP_K) if semantic else []
 
     # 3. procedural profile
-    profile = procedural.get_profile(session_id)
+    profile = (
+        procedural.get_profile(session_id)
+        if procedural
+        else {"session_id": session_id, "turn_count": 0, "dominant_emotion": "unknown", "top_topics": []}
+    )
 
     return {
         "episodes": episodes,
