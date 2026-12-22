@@ -54,10 +54,12 @@ class EpisodicGraph:
         emotion:    str,
         valence:    float,
         arousal:    float,
+        user_id:    str | None = None,
     ) -> None:
         if self._is_mock:
             self._store.append({
                 "session_id": session_id,
+                "user_id":    user_id,
                 "turn":       turn_num,
                 "text":       user_text,
                 "emotion":    emotion,
@@ -71,7 +73,9 @@ class EpisodicGraph:
                 """
                 MERGE (t:Turn {id: $id})
                 SET   t.session_id = $session_id,
+                      t.user_id    = $user_id,
                       t.turn_num   = $turn_num,
+                      t.ts         = timestamp(),
                       t.text       = $text,
                       t.emotion    = $emotion,
                       t.valence    = $valence,
@@ -79,6 +83,7 @@ class EpisodicGraph:
                 """,
                 id=f"{session_id}_{turn_num}",
                 session_id=session_id,
+                user_id=user_id,
                 turn_num=turn_num,
                 text=user_text,
                 emotion=emotion,
@@ -115,6 +120,46 @@ class EpisodicGraph:
             rows = [dict(r["t"]) for r in result]
             return list(reversed(rows))
 
+    def get_user_history(
+        self,
+        user_id: str,
+        exclude_session_id: str | None = None,
+        n: int = config.EPISODE_LOOKBACK,
+    ) -> list[dict]:
+        """Most recent turns by this user from *other* sessions (cross-session memory), oldest first."""
+        if not user_id:
+            return []
+        if self._is_mock:
+            rows = [
+                e for e in self._store
+                if e.get("user_id") == user_id and e["session_id"] != exclude_session_id
+            ]
+            return rows[-n:]
+
+        with self._driver.session() as s:
+            result = s.run(
+                """
+                MATCH (t:Turn {user_id: $user_id})
+                WHERE $exclude IS NULL OR t.session_id <> $exclude
+                RETURN t ORDER BY t.ts DESC, t.turn_num DESC LIMIT $n
+                """,
+                user_id=user_id,
+                exclude=exclude_session_id,
+                n=n,
+            )
+            rows = [dict(r["t"]) for r in result]
+            return list(reversed(rows))
+
     def close(self):
         if not self._is_mock and self._driver:
             self._driver.close()
+
+_shared: EpisodicGraph | None = None
+
+
+def get_episodic_graph() -> EpisodicGraph:
+    """Process-wide EpisodicGraph shared by /chat, /agent/chat and the agent tools."""
+    global _shared
+    if _shared is None:
+        _shared = EpisodicGraph()
+    return _shared

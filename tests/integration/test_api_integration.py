@@ -43,13 +43,18 @@ def test_chat_injects_qdrant_context(client, clean_qdrant, clean_neo4j, kb_docs)
 
 
 def test_chat_reads_neo4j_episodes(client, clean_qdrant, clean_neo4j):
-    with clean_neo4j.session() as s:
-        s.run(
-            "CREATE (:User {id:'u-int-ep'})-[:HAD_EPISODE]->(:Episode {summary:'Talked about exam stress', timestamp: 1})"
-        )
+    """End to end: a turn written in one session is read back as memory in the next one.
+    (The old version of this test hand-created Episode nodes the app never wrote; RL-02.)"""
+    first = client.post(
+        "/chat",
+        json={"messages": [{"role": "user", "content": "Exams are stressing me out."}],
+              "user_id": "u-int-ep", "session_id": "sess-ep-1"},
+    )
+    assert first.status_code == 200 and first.json()["neo4j_episodes_used"] == 0
     r = client.post(
         "/chat",
-        json={"messages": [{"role": "user", "content": "Hi again, exams are next week."}], "user_id": "u-int-ep"},
+        json={"messages": [{"role": "user", "content": "Hi again, exams are next week."}],
+              "user_id": "u-int-ep", "session_id": "sess-ep-2"},
     )
     assert r.status_code == 200
     assert r.json()["neo4j_episodes_used"] == 1

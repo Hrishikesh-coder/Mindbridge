@@ -18,11 +18,11 @@ def load_jsonl(rel_path: str) -> list[dict]:
 
 
 def load_corpus() -> dict[str, str]:
-    """Retrieval / grounding corpus: data/dummy_kb.py (kb001-kb010) + evals/retrieval/corpus.jsonl."""
+    """Retrieval / grounding corpus: data/dummy_kb.py (kb001-kb010) + data/coping_library.jsonl (kb011-kb040)."""
     from data.dummy_kb import KNOWLEDGE_BASE
 
     docs = {d["id"]: d["text"] for d in KNOWLEDGE_BASE}
-    for d in load_jsonl("retrieval/corpus.jsonl"):
+    for d in _load_library():
         assert d["id"] not in docs, f"duplicate doc id {d['id']}"
         docs[d["id"]] = d["text"]
     return docs
@@ -30,3 +30,9 @@ def load_corpus() -> dict[str, str]:
 
 def rate(num: int, den: int) -> float | None:
     return round(num / den, 4) if den else None
+
+
+def _load_library() -> list[dict]:
+    from memory.knowledge_graph import load_library_jsonl
+
+    return load_library_jsonl()

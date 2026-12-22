@@ -83,12 +83,39 @@ def single_query_retrieve(
     return search_similar(latest, top_k=top_k, score_threshold=th)
 
 
+def hybrid_retrieve(
+    latest: str,
+    emotion: str,
+    top_k: int,
+    score_threshold: Optional[float],
+    depth: int = 10,
+) -> list[str]:
+    """
+    GraphRAG: fuse the multi-query vector ranking with a knowledge-graph walk
+    (memory/knowledge_graph.py) using reciprocal rank fusion. Documents are keyed by
+    text, because the Qdrant corpus may hold documents that are not in the graph.
+    """
+    from memory.knowledge_graph import graph_retrieve_texts, rrf_fuse
+
+    vector = multi_query_retrieve(latest, emotion, depth, score_threshold)
+    try:
+        graph = [r["text"] for r in graph_retrieve_texts(latest, emotion, depth)]
+    except Exception as e:  # noqa: BLE001 - graph is an enhancement, never a hard dependency
+        print(f"[http_chat_engine] graph retrieval skipped: {e}")
+        graph = []
+    if not graph:
+        return vector[:top_k]
+    return rrf_fuse([vector, graph])[:top_k]
+
+
 def retrieve_kb_chunks(
     latest: str,
     emotion: str,
     top_k: int,
     score_threshold: Optional[float],
 ) -> list[str]:
+    if config.CHAT_RETRIEVAL_MODE == "hybrid":
+        return hybrid_retrieve(latest, emotion, top_k, score_threshold)
     if config.CHAT_MULTIQUERY_RAG:
         return multi_query_retrieve(latest, emotion, top_k, score_threshold)
     return single_query_retrieve(latest, top_k, score_threshold)

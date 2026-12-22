@@ -68,17 +68,13 @@ app.add_middleware(
 # ── Lazy singletons ────────────────────────────────────────────────────────
 
 _llm = None
-_episodic = None
 
 
 def get_episodic():
     """In-process episodic log (mock Neo4j by default) for session continuity."""
-    global _episodic
-    if _episodic is None:
-        from memory.episodic_graph import EpisodicGraph
+    from memory.episodic_graph import get_episodic_graph
 
-        _episodic = EpisodicGraph()
-    return _episodic
+    return get_episodic_graph()
 
 
 def get_llm():
@@ -106,37 +102,26 @@ def get_qdrant_chunks(
         return []
 
 
-def get_graph_context(user_id: str = "default") -> List[str]:
+def get_graph_context(user_id: str = "default", session_id: Optional[str] = None) -> List[str]:
     """
-    Fetch recent episode summaries from Neo4j for conversational memory.
-    Returns [] silently if Neo4j is unavailable.
+    Cross-session memory: this user's most recent turns from *other* sessions,
+    read from the episodic graph (Neo4j, or its in-process mock).
+
+    Previously this queried (User)-[:HAD_EPISODE]->(Episode) nodes that nothing in
+    the codebase ever wrote, so it always returned []. It also opened a new Neo4j
+    driver per request.
     """
+    if not user_id or user_id == "default":
+        return []  # anonymous callers share "default"; never mix their histories
     try:
-        from neo4j import GraphDatabase
-        from config import NEO4J_URI, NEO4J_USER, NEO4J_PASSWORD
-
-        driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
-        with driver.session() as session:
-            result = session.run(
-                """
-                MATCH (u:User {id: $uid})-[:HAD_EPISODE]->(e:Episode)
-                RETURN e.summary AS summary, e.timestamp AS ts
-                ORDER BY e.timestamp DESC
-                LIMIT $lookback
-                """,
-                uid=user_id,
-                lookback=EPISODE_LOOKBACK,
-            )
-            rows = result.data()
-        driver.close()
-
-        summaries = [r["summary"] for r in rows if r.get("summary")]
-        if summaries:
-            print(f"[Bridge] Loaded {len(summaries)} episode(s) from Neo4j")
-        return summaries
-
+        rows = get_episodic().get_user_history(user_id, exclude_session_id=session_id)
+        return [
+            f"(earlier session, felt {r.get('emotion', 'unknown')}) {str(r.get('text', ''))[:200]}"
+            for r in rows
+            if r.get("text")
+        ]
     except Exception as e:
-        print(f"[Bridge] Neo4j graph context skipped: {e}")
+        print(f"[Bridge] graph context skipped: {e}")
         return []
 
 
@@ -270,7 +255,7 @@ async def chat(req: ChatRequest):
         )
 
     # ── 2. Neo4j summaries (optional) + Track B prep (signals, multi-query RAG, digest) ──
-    neo4j_episodes = get_graph_context(req.user_id)
+    neo4j_episodes = get_graph_context(req.user_id, session_id)
 
     from pipeline.http_chat_engine import prepare_chat_round_safe
 
@@ -339,6 +324,7 @@ async def chat(req: ChatRequest):
             va["emotion"],
             float(va["valence"]),
             float(va["arousal"]),
+            user_id=req.user_id,
         )
     except Exception as e:
         print(f"[Bridge] episodic update skipped: {e}")
@@ -391,11 +377,10 @@ async def chat_stream(req: ChatRequest):
             yield "data: [DONE]\n\n"
         return StreamingResponse(crisis_stream(), media_type="text/event-stream")
 
-    neo4j_episodes = get_graph_context(req.user_id)
-
     from pipeline.http_chat_engine import prepare_chat_round_safe
 
     stream_session_id = (req.session_id or "").strip() or str(uuid.uuid4())
+    neo4j_episodes = get_graph_context(req.user_id, stream_session_id)
     past_digest = _past_memory_digest(req.user_id, stream_session_id)
 
     prep = prepare_chat_round_safe(
@@ -428,6 +413,21 @@ async def chat_stream(req: ChatRequest):
             yield f"data: {token}\n\n"
 
         full = "".join(parts)
+
+        # The same post-generation checks /chat runs. Tokens are already on the wire,
+        # so a failed check sends a `replace` event: the client must swap the streamed
+        # text for this one. (Before, both checks were imported here but never called.)
+        guarded, replaced = guard_assistant_reply(
+            latest, full, prep.get("signals"), prep.get("signals_full")
+        )
+        safety = safety_check(latest, guarded)
+        if not safety["safe"]:
+            guarded, replaced = safety["escalation_response"] or CRISIS_ESCALATION_MSG, True
+        if replaced:
+            yield "event: replace\n" + "".join(f"data: {ln}\n" for ln in guarded.splitlines()) + "\n"
+            yield "data: [DONE]\n\n"
+            return
+
         if append_footer and footer_text:
             yield "data: \n\n"
             yield "data: ---\n\n"
@@ -436,6 +436,57 @@ async def chat_stream(req: ChatRequest):
         yield "data: [DONE]\n\n"
 
     return StreamingResponse(event_gen(), media_type="text/event-stream")
+
+
+class AgentChatResponse(BaseModel):
+    response: str
+    risk_level: str = "routine"          # routine | elevated (footer appended) | crisis
+    risk: Dict[str, Any] = Field(default_factory=dict)
+    tools_used: List[Dict[str, Any]] = Field(default_factory=list)
+    graph_paths: List[str] = Field(default_factory=list)
+    reviews: List[Dict[str, Any]] = Field(default_factory=list)
+    revisions: int = 0
+    trace: List[str] = Field(default_factory=list)
+    model: str = ""
+    session_id: str = ""
+
+
+@app.post("/agent/chat", response_model=AgentChatResponse)
+async def agent_chat(req: ChatRequest):
+    """
+    Multi-agent turn (LangGraph): keyword gate -> risk agent -> tool-calling responder
+    -> safety reviewer -> finalize. See agents/graph.py. The response includes the
+    full trace: which tools were called, graph paths used, and reviewer verdicts.
+    """
+    if not req.messages or not any(m.role == "user" for m in req.messages):
+        raise HTTPException(status_code=400, detail="no user message found")
+
+    from fastapi.concurrency import run_in_threadpool
+
+    from agents.graph import run_agent_turn
+
+    out = await run_in_threadpool(
+        run_agent_turn,
+        [{"role": m.role, "content": m.content} for m in req.messages],
+        user_id=req.user_id,
+        session_id=req.session_id,
+        mood=req.mood,
+        extra_instructions=req.system,
+    )
+    latest = [m for m in req.messages if m.role == "user"][-1].content
+    append_chat_turn(
+        session_id=out["session_id"],
+        user_id=req.user_id,
+        user_message=latest,
+        assistant_message=out["response"],
+        crisis=out["risk_level"] == "crisis",
+        model=out["model"],
+        signals={"risk": out["risk"]},
+        qdrant_chunks_used=sum(1 for c in out["tools_used"] if c["tool"] == "search_knowledge"),
+        neo4j_episodes_used=sum(1 for c in out["tools_used"] if c["tool"] == "get_user_history"),
+        mood=req.mood,
+    )
+    return AgentChatResponse(**out)
 
 
 @app.post("/seed")

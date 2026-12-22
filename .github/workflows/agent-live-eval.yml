@@ -1,0 +1,37 @@
+name: Agent eval (live model)
+
+# Manual: runs the tool-choice eval against the real model and records a cassette,
+# so the regular CI eval job can replay the same responses without an API key.
+# Needs the repository secret OPENROUTER_API_KEY.
+on:
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LLM_BACKEND: openrouter
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      AGENT_EVAL_LLM: record:evals/agent/cassettes/tool_choice.json
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+      - name: Run agent eval with the live model (records the cassette)
+        run: python -m evals.run_all --only agent --no-gate
+      - run: cat evals/results/latest.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-live-eval
+          path: |
+            evals/results/
+            evals/agent/cassettes/

@@ -5,7 +5,9 @@ Uses a pretrained emotion classifier as a stand-in for the
 custom DeBERTa + DANN pipeline described in the MindBridge spec.
 """
 
-from transformers import pipeline as hf_pipeline
+# transformers is imported inside _get_classifier(): a top-level import made this
+# module fail to import when transformers was missing, so the heuristic fallback
+# below could never run.
 import config
 
 # Emotion → (valence, arousal) mapping based on Russell's circumplex model

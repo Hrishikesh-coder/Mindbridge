@@ -15,5 +15,10 @@ qdrant-client>=1.10.0,<1.22  # server is pinned to v1.20 in CI; keep within one 
 sentence-transformers>=3.0.0
 datasets>=2.19.0
 
-# Already in your project presumably
+# Agents (LangGraph multi-agent turn, tool calling via an OpenAI-compatible API)
+langgraph>=1.0,<2
+langchain-core>=1.0,<2
+langchain-openai>=1.0,<2
+
+# Streamlit debug UI
 streamlit>=1.35.0

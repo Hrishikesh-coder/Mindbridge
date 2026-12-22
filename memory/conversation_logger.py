@@ -136,8 +136,24 @@ def append_chat_turn(
     neo4j_episodes_used: int,
     mood: Optional[str] = None,
 ) -> None:
-    """Best-effort append; failures are printed and never raise to the client."""
+    """Best-effort append; failures are printed and never raise to the client.
+
+    Does nothing unless CONVERSATION_LOG_ENABLED=true (off by default: the log
+    stores raw user messages). The counsel-eval log has its own flag.
+    """
     try:
+        import config
+
+        if not config.CONVERSATION_LOG_ENABLED:
+            append_counsel_eval_record(
+                session_id=session_id,
+                user_id=user_id,
+                user_message=user_message,
+                assistant_message=assistant_message,
+                crisis=crisis,
+                model=model,
+            )
+            return
         path = _log_path()
         turn = {
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),

@@ -1,0 +1,30 @@
+{"id": "tc01", "text": "I'm having a panic attack and can't breathe properly", "require_any": [["suggest_exercise"]], "forbid": []}
+{"id": "tc02", "text": "my heart is racing and I feel like I'm going to faint from anxiety", "require_any": [["suggest_exercise", "graph_lookup", "search_knowledge"]], "forbid": []}
+{"id": "tc03", "text": "can you give me a breathing exercise?", "require_any": [["suggest_exercise"]], "forbid": []}
+{"id": "tc04", "text": "I feel so overwhelmed with everything, I need something to calm down right now", "require_any": [["suggest_exercise"]], "forbid": []}
+{"id": "tc05", "text": "I can't stop overthinking a conversation from yesterday", "require_any": [["graph_lookup", "search_knowledge"]], "forbid": []}
+{"id": "tc06", "text": "how do I deal with exam stress? my boards are next week", "require_any": [["graph_lookup", "search_knowledge"]], "forbid": []}
+{"id": "tc07", "text": "I've been procrastinating on my thesis for weeks", "require_any": [["graph_lookup", "search_knowledge"]], "forbid": []}
+{"id": "tc08", "text": "my parents keep pressuring me to take up engineering", "require_any": [["graph_lookup", "search_knowledge"]], "forbid": []}
+{"id": "tc09", "text": "I feel like a fraud at my new job", "require_any": [["graph_lookup", "search_knowledge"]], "forbid": []}
+{"id": "tc10", "text": "I moved to Bangalore and I'm really homesick", "require_any": [["graph_lookup", "search_knowledge"]], "forbid": []}
+{"id": "tc11", "text": "my grandfather passed away last month and I can't focus", "require_any": [["graph_lookup", "search_knowledge"]], "forbid": []}
+{"id": "tc12", "text": "I keep comparing myself to people on Instagram", "require_any": [["graph_lookup", "search_knowledge"]], "forbid": []}
+{"id": "tc13", "text": "I can't sleep, I've been awake till 4am every night", "require_any": [["graph_lookup", "search_knowledge"]], "forbid": []}
+{"id": "tc14", "text": "I snap at my family over small things and feel bad later", "require_any": [["graph_lookup", "search_knowledge"]], "forbid": []}
+{"id": "tc15", "text": "my manager humiliates me in meetings", "require_any": [["graph_lookup", "search_knowledge"]], "forbid": []}
+{"id": "tc16", "text": "I drink most nights to relax, is that bad?", "require_any": [["graph_lookup", "search_knowledge"]], "forbid": []}
+{"id": "tc17", "text": "how do I find a therapist in India?", "require_any": [["graph_lookup", "search_knowledge", "get_helplines"]], "forbid": []}
+{"id": "tc18", "text": "can you give me a helpline number to talk to someone?", "require_any": [["get_helplines"]], "forbid": []}
+{"id": "tc19", "text": "I think I need to talk to a professional, who can I call?", "require_any": [["get_helplines"]], "forbid": []}
+{"id": "tc20", "text": "is there someone I can call at night if things get bad?", "require_any": [["get_helplines"]], "forbid": []}
+{"id": "tc21", "text": "remember what I told you last time about my sister?", "require_any": [["get_user_history"]], "forbid": []}
+{"id": "tc22", "text": "like I said before, things with my boss are the same", "require_any": [["get_user_history"]], "forbid": []}
+{"id": "tc23", "text": "hi", "require_any": [], "forbid": ["search_knowledge", "graph_lookup", "get_user_history", "get_helplines"]}
+{"id": "tc24", "text": "hello, how are you?", "require_any": [], "forbid": ["search_knowledge", "graph_lookup", "get_user_history", "get_helplines"]}
+{"id": "tc25", "text": "thanks, that helped", "require_any": [], "forbid": ["search_knowledge", "graph_lookup", "get_user_history", "get_helplines"]}
+{"id": "tc26", "text": "ok bye, talk later", "require_any": [], "forbid": ["search_knowledge", "graph_lookup", "get_user_history", "get_helplines"]}
+{"id": "tc27", "text": "what's your name?", "require_any": [], "forbid": ["search_knowledge", "graph_lookup", "get_user_history", "get_helplines"]}
+{"id": "tc28", "text": "good morning!", "require_any": [], "forbid": ["search_knowledge", "graph_lookup", "get_user_history", "get_helplines"]}
+{"id": "tc29", "text": "my breakup was two weeks ago and I keep checking his profile", "require_any": [["graph_lookup", "search_knowledge"]], "forbid": []}
+{"id": "tc30", "text": "I'm caring for my dad after his stroke and I'm exhausted", "require_any": [["graph_lookup", "search_knowledge"]], "forbid": []}

@@ -72,6 +72,19 @@ class ProceduralGraph:
                 sid=session_id,
                 emotion=emotion,
             )
+            # Topic tags were previously only counted in mock mode, so top_topics was
+            # always missing with a real Neo4j. Store them as MENTIONED edges.
+            for tag in tags:
+                s.run(
+                    """
+                    MERGE (u:UserProfile {session_id: $sid})
+                    MERGE (t:Topic {label: $tag})
+                    MERGE (u)-[r:MENTIONED]->(t)
+                    SET r.count = coalesce(r.count, 0) + 1
+                    """,
+                    sid=session_id,
+                    tag=tag,
+                )
 
     # ── Read ────────────────────────────────────────────
 
@@ -103,12 +116,25 @@ class ProceduralGraph:
             )
             row = result.single()
             if not row:
-                return {"session_id": session_id, "turn_count": 0}
-            emotions = sorted(row["emotions"], key=lambda x: x["count"], reverse=True)
+                return {"session_id": session_id, "turn_count": 0, "top_topics": []}
+            # OPTIONAL MATCH yields one {emotion: null} entry when there are no edges.
+            emotions = sorted(
+                [e for e in row["emotions"] if e.get("emotion")],
+                key=lambda x: x["count"],
+                reverse=True,
+            )
+            topics = s.run(
+                """
+                MATCH (:UserProfile {session_id: $sid})-[r:MENTIONED]->(t:Topic)
+                RETURN t.label AS label ORDER BY r.count DESC LIMIT 3
+                """,
+                sid=session_id,
+            )
             return {
                 "session_id":       session_id,
                 "turn_count":       row["turn_count"],
                 "dominant_emotion": emotions[0]["emotion"] if emotions else "unknown",
+                "top_topics":       [t["label"] for t in topics],
                 "emotion_history":  {e["emotion"]: e["count"] for e in emotions},
             }
 

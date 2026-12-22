@@ -21,10 +21,6 @@ VA_MODEL = "j-hartmann/emotion-english-distilroberta-base"
 # ── NLI grounding model ────────────────────────────────
 NLI_MODEL = "cross-encoder/nli-deberta-v3-small"
 
-# ── LLM (Ollama local) ─────────────────────────────────
-OLLAMA_URL   = os.getenv("OLLAMA_URL",   "http://localhost:11434")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5")
-
 # ── Pipeline thresholds ────────────────────────────────
 VA_IMPLICIT_DISTRESS_VALENCE    = -0.5   # below this = possible implicit distress
 VA_IMPLICIT_DISTRESS_CONFIDENCE = 0.60   # AND confidence below this = flag it
@@ -40,6 +36,8 @@ CHAT_MULTIQUERY_RAG = os.getenv("CHAT_MULTIQUERY_RAG", "true").lower() in (
     "true",
     "yes",
 )
+# "vector" (multi/single query per CHAT_MULTIQUERY_RAG) or "hybrid" (vector + knowledge graph, RRF).
+CHAT_RETRIEVAL_MODE = os.getenv("CHAT_RETRIEVAL_MODE", "vector").lower()
 CHAT_TRANSCRIPT_MAX_MESSAGES = int(os.getenv("CHAT_TRANSCRIPT_MAX_MESSAGES", "20"))
 
 # Cross-session memory: inject summaries from conversation_log.json (same user_id) into the system prompt
@@ -53,7 +51,14 @@ PAST_MEMORY_MAX_TURNS_PER_SESSION = int(os.getenv("PAST_MEMORY_MAX_TURNS_PER_SES
 PAST_MEMORY_MAX_CHARS_PER_MESSAGE = int(os.getenv("PAST_MEMORY_MAX_CHARS_PER_MESSAGE", "240"))
 
 # Flat JSON for LLM counsel evaluation (user + assistant per turn)
-COUNSEL_EVAL_LOG_ENABLED = os.getenv("COUNSEL_EVAL_LOG_ENABLED", "true").lower() in (
+# Privacy: both logs hold raw user messages, so they are OFF unless explicitly enabled.
+# See docs/RESPONSIBLE_AI.md.
+CONVERSATION_LOG_ENABLED = os.getenv("CONVERSATION_LOG_ENABLED", "false").lower() in (
+    "1",
+    "true",
+    "yes",
+)
+COUNSEL_EVAL_LOG_ENABLED = os.getenv("COUNSEL_EVAL_LOG_ENABLED", "false").lower() in (
     "1",
     "true",
     "yes",
